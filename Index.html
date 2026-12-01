@@ -30,12 +30,25 @@ header h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:7px 0 0;co
 .menu-btn.active{background:#fff;color:#172b62}
 .menu-btn .count{margin-left:auto;background:#f4b942;color:#172b62;font-size:.78rem;font-weight:800;padding:2px 8px;border-radius:20px}
 .menu-btn.active .count{background:#eef2ff;color:#2d49ae}
-.install-btn{background:#f4b942!important;color:#172b62!important}.install-btn:hover{background:#ffd166!important}.ios-tip{font-size:.82rem;line-height:1.5;background:#ffffff14;border-radius:12px;padding:12px;margin-top:10px}.menu-foot{margin-top:18px;padding:12px;border-radius:12px;background:#ffffff14;font-size:.85rem;line-height:1.5}
+.install-btn{background:#f4b942!important;color:#172b62!important}.install-btn:hover{background:#ffd166!important}.ios-tip{font-size:.82rem;line-height:1.5;background:#ffffff14;border-radius:12px;padding:12px;margin-top:10px}.topbar{display:none}
+.primeiro-acesso{background:#fff8e6;border:1px solid #f5df9d;border-radius:12px;padding:14px;margin-bottom:16px}
+.primeiro-acesso strong{font-size:1.05rem}
+.menu-btn:disabled{opacity:.45;cursor:not-allowed}
+.menu-foot{margin-top:18px;padding:12px;border-radius:12px;background:#ffffff14;font-size:.85rem;line-height:1.5}
 .menu-toggle{display:none}
 main{flex:1;max-width:980px;margin:24px auto;padding:0 15px 40px;min-width:0}
 /* Celular / Tablet */
 @media(max-width:1024px){.sidebar{width:220px}main{padding:0 12px 32px}}
-@media(max-width:860px){.layout{display:block}.sidebar{position:static;width:100%;min-height:auto;padding:14px}.sidebar .brand{padding-bottom:10px;margin-bottom:10px}.menu-foot{display:none}}
+@media(max-width:860px){
+.topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;background:#172b62;color:#fff;padding:10px 14px}
+.hamburger{background:#fff;color:#172b62;border:0;border-radius:10px;width:44px;height:44px;font-size:1.35rem;font-weight:800;cursor:pointer;flex-shrink:0}
+.topbar-title{font-weight:800;font-size:1rem}
+.topbar-sub{font-size:.78rem;color:#c8d4ff}
+.sidebar{position:fixed;top:0;left:0;bottom:0;z-index:100;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px #0008;width:270px}
+.sidebar.open{transform:translateX(0)}
+.sidebar-overlay{position:fixed;inset:0;background:#0008;z-index:90;display:none}
+.sidebar-overlay.show{display:block}
+.layout{display:block}.sidebar{position:static;width:100%;min-height:auto;padding:14px}.sidebar .brand{padding-bottom:10px;margin-bottom:10px}.menu-foot{display:none}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px #1c32600b}
 h2{font-size:1.25rem;margin:0 0 15px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 label{display:block;font-weight:650;margin:0 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd5e3;border-radius:10px;font:inherit;background:white;color:var(--ink)}
@@ -55,6 +68,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
 </head>
 <body>
 <header><h1>🌍 Desafio das Capitais</h1><p>Uma competição de conhecimentos geográficos</p></header>
+<div class="topbar"><button class="hamburger" id="btnMenu" type="button" aria-label="Abrir menu">☰</button><div><div class="topbar-title">🌍 Desafio das Capitais</div><div class="topbar-sub">Toque em ☰ para abrir o menu</div></div></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 <div style="max-width:1280px;margin:14px auto 0;padding:0 15px"><button id="btnInstalarTopo" type="button" style="width:100%;background:#f4b942;color:#172b62">📲 Instalar app no celular / tablet</button><p id="instalarAjuda" class="muted small" style="text-align:center;margin:8px 0 0;display:none">No Chrome: menu ⋮ → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p></div>
 <div class="layout">
 <aside class="sidebar">
@@ -73,6 +88,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
 <main>
 
 <section id="cadastro" class="card hidden">
+  <div id="bannerPrimeiroAcesso" class="primeiro-acesso hidden">👋 <strong>Bem-vindo! Primeiro passo obrigatório:</strong><br>Cadastre o primeiro participante para começar a usar o app. Depois você pode cadastrar os demais.</div>
   <h2>👥 Cadastro de participantes</h2>
   <p class="muted small" style="margin-top:-8px">Cadastre uma vez e reutilize em qualquer competição. Os dados ficam salvos neste navegador.</p>
   <form id="cadastroForm" onsubmit="return false">
@@ -80,7 +96,6 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
     <div><label for="cadNome">Nome completo *</label><input id="cadNome" placeholder="Ex: Maria Silva"></div>
     <div><label for="cadNascimento">Data de nascimento *</label><input id="cadNascimento" type="date"></div>
     <div><label for="cadIdade">Idade (calculada automaticamente)</label><input id="cadIdade" type="number" readonly placeholder="—" style="background:#f3f6fb"></div>
-    <div><label for="cadTelefone">Telefone / WhatsApp *</label><input id="cadTelefone" type="tel" placeholder="(47) 99999-9999"></div>
     <div><label for="cadApelido">Apelido <span class="muted" style="font-weight:400">(opcional)</span></label><input id="cadApelido" placeholder="Ex: Mari"></div>
   </div>
   <div class="actions">
@@ -88,12 +103,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
     <button class="secondary" id="cancelarEdicao" type="button" style="display:none">Cancelar edição</button>
     <button class="secondary" id="limparFormCadastro" type="button">Limpar formulário</button>
   </div>
-  <p id="cadastroMsg"<p id="cadastroMsg" class="feedback good hidden"></p>
+  <p id="cadastroMsg"<p id="cadastroMsg"<p id="cadastroMsg" class="feedback good hidden"></p>
   </form>
   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
   <h2 style="margin-bottom:4px">📋 Participantes cadastrados <span id="totalCadastrados" class="badge" style="display:inline-block;background:#eef2ff;color:#2d49ae;padding:3px 9px;border-radius:20px;font-size:.82rem;font-weight:700">0</span></h2>
-  <div class="actions" style="margin-top:10px"><input id="buscaParticipante" placeholder="🔍 Buscar por nome, apelido ou WhatsApp..." style="flex:1;min-width:200px"><button class="secondary" id="exportarParticipantes" type="button">⬇ Exportar</button></div>
-  <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Participante</th><th>Data de nascimento</th><th>Idade</th><th>WhatsApp</th><th>Ações</th></tr></thead><tbody id="tabelaParticipantes"></tbody></table></div>
+  <div class="actions" style="margin-top:10px"><input id="buscaParticipante" placeholder="🔍 Buscar por nome ou apelido..." style="flex:1;min-width:200px"><button class="secondary" id="exportarParticipantes" type="button">⬇ Exportar</button></div>
+  <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Participante</th><th>Data de nascimento</th><th>Idade</th><th>Ações</th></tr></thead><tbody id="tabelaParticipantes"></tbody></table></div>
   <p id="semParticipantes" class="muted small">Nenhum participante cadastrado ainda. Cadastre o primeiro acima.</p>
   <div class="actions"><button class="secondary" id="adicionarTodosAoJogo" type="button">➕ Adicionar todos à competição</button><button class="danger" id="excluirTodos" type="button">Excluir todos</button></div>
 </section>
@@ -158,7 +173,16 @@ const countries = [
 
 const $ = id => document.getElementById(id);
 let telaAtual='competicao';
+function fecharMenuMobile(){ document.querySelector('.sidebar')?.classList.remove('open'); $('sidebarOverlay')?.classList.remove('show'); }
+function verificarPrimeiroAcesso(){
+  const precisa = cadastrados.length===0;
+  const banner=$('bannerPrimeiroAcesso'); if(banner) banner.classList.toggle('hidden', !precisa);
+  ['menuCompeticao','menuResultado'].forEach(id=>{ const b=$(id); if(b) b.disabled=precisa; });
+  return precisa;
+}
 function irPara(tela){
+  fecharMenuMobile();
+  if(tela!=='cadastros' && verificarPrimeiroAcesso()){ tela='cadastros'; alert('Antes de continuar, cadastre o primeiro participante.'); }
   telaAtual=tela;
   document.querySelectorAll('.menu-btn').forEach(b=>b.classList.remove('active'));
   if(tela==='cadastros'){ show('cadastro'); hide('setup'); hide('game'); hide('between'); hide('results'); $('menuCadastros').classList.add('active'); }
@@ -170,28 +194,30 @@ let cadastrados = JSON.parse(localStorage.getItem('desafio_capitais_participante
 let editandoId = null;
 function salvarCadastrados(){ localStorage.setItem('desafio_capitais_participantes', JSON.stringify(cadastrados)); }
 function calcIdade(data){ if(!data) return ''; const n=new Date(data+'T00:00:00'), h=new Date(); let i=h.getFullYear()-n.getFullYear(); const m=h.getMonth()-n.getMonth(); if(m<0||(m===0&&h.getDate()<n.getDate())) i--; return i; }
-function limparFormCadastro(){ ['cadNome','cadApelido','cadNascimento','cadIdade','cadTelefone'].forEach(id=>$(id).value=''); editandoId=null; $('salvarParticipante').textContent='💾 Salvar participante'; $('cancelarEdicao').style.display='none'; }
+function limparFormCadastro(){ ['cadNome','cadApelido','cadNascimento','cadIdade'].forEach(id=>$(id).value=''); editandoId=null; $('salvarParticipante').textContent='💾 Salvar participante'; $('cancelarEdicao').style.display='none'; }
 function renderCadastrados(){
   const busca=($('buscaParticipante')?.value||'').toLowerCase();
   const filtro='';
-  const lista=cadastrados.filter(p=>{ const txt=(p.nome+' '+p.apelido+' '+p.telefone).toLowerCase(); return (!busca||txt.includes(busca)); });
+  const lista=cadastrados.filter(p=>{ const txt=(p.nome+' '+p.apelido).toLowerCase(); return (!busca||txt.includes(busca)); });
   $('totalCadastrados').textContent=cadastrados.length;
   $('menuCountCadastros').textContent=cadastrados.length;
   $('semParticipantes').style.display = lista.length ? 'none':'block';
-  $('tabelaParticipantes').innerHTML = lista.map(p=>`<tr><td><strong>${escapeHtml(p.nome)}</strong>${p.apelido?`<br><span class="muted small">${escapeHtml(p.apelido)}</span>`:''}</td><td>${p.nascimento?new Date(p.nascimento+'T00:00:00').toLocaleDateString('pt-BR'):''}</td><td>${p.idade||calcIdade(p.nascimento)||'-'}</td><td>${escapeHtml(p.telefone||'')}</td><td style="white-space:nowrap"><button class="secondary" style="padding:7px 11px;font-size:.88rem" onclick="editarParticipante('${p.id}')">Editar</button> <button class="secondary" style="padding:7px 11px;font-size:.88rem" onclick="adicionarCadastradoAoJogo('${p.id}')">+ Jogo</button> <button class="danger" style="padding:7px 11px;font-size:.88rem" onclick="excluirParticipante('${p.id}')">Excluir</button></td></tr>`).join('');
+  $('tabelaParticipantes').innerHTML = lista.map(p=>`<tr><td><strong>${escapeHtml(p.nome)}</strong>${p.apelido?`<br><span class="muted small">${escapeHtml(p.apelido)}</span>`:''}</td><td>${p.nascimento?new Date(p.nascimento+'T00:00:00').toLocaleDateString('pt-BR'):''}</td><td>${p.idade||calcIdade(p.nascimento)||'-'}</td><td style="white-space:nowrap"><button class="secondary" style="padding:7px 11px;font-size:.88rem" onclick="editarParticipante('${p.id}')">Editar</button> <button class="secondary" style="padding:7px 11px;font-size:.88rem" onclick="adicionarCadastradoAoJogo('${p.id}')">+ Jogo</button> <button class="danger" style="padding:7px 11px;font-size:.88rem" onclick="excluirParticipante('${p.id}')">Excluir</button></td></tr>`).join('');
   const sel=$('selecionarCadastrado'); if(sel){ sel.innerHTML='<option value="">Selecione um participante cadastrado...</option>'+cadastrados.map(p=>`<option value="${p.id}">${escapeHtml(p.nome)}${p.apelido?' ('+escapeHtml(p.apelido)+')':''}</option>`).join(''); }
 }
 function salvarParticipante(){
   const nome=$('cadNome').value.trim(); if(!nome){ alert('Informe o nome completo.'); $('cadNome').focus(); return; }
   const nascimento=$('cadNascimento').value; if(!nascimento){ alert('Informe a data de nascimento.'); $('cadNascimento').focus(); return; }
-  const telefone=$('cadTelefone').value.trim(); if(!telefone){ alert('Informe o telefone / WhatsApp.'); $('cadTelefone').focus(); return; }
   const idade=calcIdade(nascimento); if(idade<0||idade>120){ alert('Confira a data de nascimento.'); return; }
-  const dados={ id: editandoId||('p'+Date.now()), nome, apelido:$('cadApelido').value.trim(), nascimento, idade:String(idade), telefone };
+  const dados={ id: editandoId||('p'+Date.now()), nome, apelido:$('cadApelido').value.trim(), nascimento, idade:String(idade) };
   if(editandoId){ cadastrados=cadastrados.map(p=>p.id===editandoId?{...p,...dados}:p); } else { cadastrados.push(dados); }
-  salvarCadastrados(); renderCadastrados(); limparFormCadastro();
+  salvarCadastrados(); $('btnMenu').onclick=()=>{ document.querySelector('.sidebar').classList.add('open'); $('sidebarOverlay').classList.add('show'); };
+$('sidebarOverlay').onclick=fecharMenuMobile;
+renderCadastrados();
+if(verificarPrimeiroAcesso()){ irPara('cadastros'); } limparFormCadastro(); verificarPrimeiroAcesso();
   const msg=$('cadastroMsg'); msg.textContent='✅ Participante salvo com sucesso!'; msg.classList.remove('hidden'); setTimeout(()=>msg.classList.add('hidden'),3000);
 }
-function editarParticipante(id){ const p=cadastrados.find(x=>x.id===id); if(!p) return; editandoId=id; $('cadNome').value=p.nome; $('cadApelido').value=p.apelido||''; $('cadNascimento').value=p.nascimento||''; $('cadIdade').value=p.idade||calcIdade(p.nascimento)||''; $('cadTelefone').value=p.telefone||''; $('salvarParticipante').textContent='✅ Atualizar participante'; $('cancelarEdicao').style.display='inline-block'; $('cadNome').focus(); }
+function editarParticipante(id){ const p=cadastrados.find(x=>x.id===id); if(!p) return; editandoId=id; $('cadNome').value=p.nome; $('cadApelido').value=p.apelido||''; $('cadNascimento').value=p.nascimento||''; $('cadIdade').value=p.idade||calcIdade(p.nascimento)||''; $('salvarParticipante').textContent='✅ Atualizar participante'; $('cancelarEdicao').style.display='inline-block'; $('cadNome').focus(); }
 function excluirParticipante(id){ const p=cadastrados.find(x=>x.id===id); if(!p) return; if(!confirm(`Excluir ${p.nome} do cadastro?`)) return; cadastrados=cadastrados.filter(x=>x.id!==id); salvarCadastrados(); renderCadastrados(); }
 function adicionarCadastradoAoJogo(id){ const p=cadastrados.find(x=>x.id===id); if(!p) return; const nome=p.apelido||p.nome; if(players.some(x=>x.toLowerCase()===nome.toLowerCase())){ alert('Este participante já está na competição.'); return; } players.push(nome); renderPlayers(); irPara('competicao'); }
 
@@ -285,14 +311,13 @@ $('printResults').onclick=()=>window.print();
 $('salvarParticipante').onclick=salvarParticipante;
 $('limparFormCadastro').onclick=limparFormCadastro;
 $('cancelarEdicao').onclick=limparFormCadastro;
-$('cadTelefone').addEventListener('input',e=>{ let v=e.target.value.replace(/\D/g,'').slice(0,11); if(v.length>10) v=v.replace(/^(\d{2})(\d{5})(\d{0,4})$/,'($1) $2-$3'); else if(v.length>6) v=v.replace(/^(\d{2})(\d{4})(\d{0,4})$/,'($1) $2-$3'); else if(v.length>2) v=v.replace(/^(\d{2})(\d*)(\d*)$/,'($1) $2'); e.target.value=v; });
 $('cadNascimento').addEventListener('change',e=>{ if(e.target.value) $('cadIdade').value=calcIdade(e.target.value); });
 $('buscaParticipante').addEventListener('input',renderCadastrados);
 $('selecionarCadastrado').addEventListener('change',e=>{ if(e.target.value) adicionarCadastradoAoJogo(e.target.value); e.target.value=''; });
 $('adicionarTodosAoJogo').onclick=()=>{ let add=0; cadastrados.forEach(p=>{ const n=p.apelido||p.nome; if(!players.some(x=>x.toLowerCase()===n.toLowerCase())){ players.push(n); add++; } }); renderPlayers(); alert(add? add+' participante(s) adicionados à competição.' : 'Todos já estão na competição.'); irPara('competicao'); };
 $('excluirTodos').onclick=()=>{ if(!cadastrados.length) return; if(confirm('Excluir TODOS os participantes cadastrados?')){ cadastrados=[]; salvarCadastrados(); 
  } };
-$('exportarParticipantes').onclick=()=>{ if(!cadastrados.length){ alert('Nenhum participante para exportar.'); return; } const linhas=[['Nome','Apelido','Data de nascimento','Idade','Telefone / WhatsApp'],...cadastrados.map(p=>[p.nome,p.apelido,p.nascimento?new Date(p.nascimento+'T00:00:00').toLocaleDateString('pt-BR'):'',p.idade||calcIdade(p.nascimento),p.telefone])]; const csv=linhas.map(r=>r.map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(';')).join('\n'); const blob=new Blob(['\ufeff'+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='participantes-desafio-das-capitais.csv'; a.click(); };
+$('exportarParticipantes').onclick=()=>{ if(!cadastrados.length){ alert('Nenhum participante para exportar.'); return; } const linhas=[['Nome','Apelido','Data de nascimento','Idade'],...cadastrados.map(p=>[p.nome,p.apelido,p.nascimento?new Date(p.nascimento+'T00:00:00').toLocaleDateString('pt-BR'):'',p.idade||calcIdade(p.nascimento)])]; const csv=linhas.map(r=>r.map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(';')).join('\n'); const blob=new Blob(['\ufeff'+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='participantes-desafio-das-capitais.csv'; a.click(); };
 
 
 
