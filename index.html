@@ -23,33 +23,6 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 .jogador{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #e5e8f2}.jogador.me{background:#eaf8f0;border-radius:10px}
 .install{background:#ffd83d;color:#172b62;border:0;border-radius:10px;padding:10px 14px;font-weight:800;width:100%;margin-top:16px}
 @media(max-width:860px){.topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:60;background:#172b62;color:#fff;padding:10px 14px}.hamburger{background:#fff;color:#172b62;border:0;border-radius:10px;width:46px;height:46px;font-size:1.4rem;font-weight:800}.sidebar{transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px #0008}.sidebar.open{transform:translateX(0)}.overlay{position:fixed;inset:0;background:#0008;z-index:90;display:none}.overlay.show{display:block}.main{margin-left:0;padding:14px}.grid{grid-template-columns:1fr}}
-
-/* V10: layout celular + continentes */
-.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.cont-grid label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d5dae8;border-radius:10px;padding:10px 10px;font-weight:400!important;font-size:.88rem;min-height:46px;cursor:pointer;white-space:normal;line-height:1.2}
-.cont-grid label input{width:18px;height:18px;flex-shrink:0;margin:0;accent-color:#172b62}
-.cont-grid label:has(input:checked){border-color:#172b62;background:#eef2ff;font-weight:700!important}
-.config-box{margin:12px 0;padding:12px;background:#f3f6fb;border-radius:12px}
-.config-box select{width:100%;padding:11px;border:1px solid #d5dae8;border-radius:10px;margin-top:6px;font-size:1rem;background:#fff}
-@media(max-width:860px){
-  .main{padding:10px}
-  .card{padding:14px;border-radius:14px}
-  .actions{flex-direction:column}
-  .actions button{width:100%;padding:13px 12px;font-size:.95rem}
-  .sala-codigo{font-size:1.6rem;letter-spacing:.15em;word-break:break-all}
-  .question{font-size:1.1rem}
-  .option{padding:13px;font-size:.95rem}
-  .topline{flex-wrap:wrap;gap:4px}
-  table{font-size:.85rem}
-  th,td{padding:8px 6px}
-  .grid{grid-template-columns:1fr!important}
-  input,select{font-size:16px}
-}
-@media(max-width:480px){
-  .cont-grid{grid-template-columns:1fr}
-  .topbar{padding:8px 10px}
-  .brand{font-size:1rem}
-}
 </style></head><body>
 <div class="topbar"><button class="hamburger" id="btnMenu" type="button">&#9776;</button><div><div style="font-weight:800">🌍 Desafio das Capitais</div><div style="font-size:.78rem;color:#c8d4ff">Toque em ☰ para abrir o menu</div></div></div>
 <div class="overlay" id="overlay"></div>
@@ -60,16 +33,10 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 <button class="menu-btn" id="menuResultado" data-tela="resultado" type="button">🏆 <span>Resultado</span></button>
 <button class="menu-btn" id="menuOnline" data-tela="online" type="button">🌐 <span>Sala Online</span></button>
 <div class="menu-label">Atalhos</div><button class="menu-btn" id="atalhoNovo" type="button">➕ <span>Novo participante</span></button>
-<button class="install" id="btnInstalar" type="button" style="display:none">📲 Instalar app</button>
-<button class="install" id="btnInstalarTablet" type="button" style="background:#fff;color:#172b62;border:1px solid #fff">📲 Instalar no celular / tablet</button>
-<div id="boxInstalar" class="hidden" style="background:#ffffff22;border-radius:12px;padding:12px;margin-top:10px;font-size:.82rem;line-height:1.5">
-<strong>📱 Android (celular e tablet):</strong><br>1. Abra no Chrome<br>2. Toque nos 3 pontinhos ⋮<br>3. Toque em <strong>Instalar app</strong> / <strong>Adicionar à tela inicial</strong><br><br>
-<strong>🍎 iPad / iPhone:</strong><br>1. Abra no Safari<br>2. Toque em <strong>Compartilhar ⬆️</strong><br>3. Toque em <strong>Adicionar à Tela de Início</strong><br><br>
-<button id="btnFecharInstalar" type="button" style="background:#fff;color:#172b62;border:0;border-radius:8px;padding:8px 12px;font-weight:700;width:100%">Entendi</button>
-</div></aside>
-<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 10 • SEM BOTÃO PRÓXIMA + LAYOUT CELULAR + INSTALAR NO TABLET 📲</p>
+<button class="install" id="btnInstalar" type="button" style="display:none">📲 Instalar app</button></aside>
+<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 11 • CADASTROS SALVOS NO BANCO — NÃO PERDE MAIS 💾</p>
 <section id="tela-cadastros" class="card"><div id="bannerPrimeiro" class="primeiro hidden">👋 <strong>Bem-vindo! Primeiro passo obrigatório:</strong><br>Cadastre o primeiro participante para entrar no app.</div>
-<h2>👥 Cadastro de participante</h2><div class="grid">
+<h2>👥 Cadastro de participante</h2><p class="muted small" style="margin:6px 0 0">💾 Salvo no banco de dados (Firebase) — não perde ao atualizar ou desinstalar o app, e aparece nos outros celulares também.</p><div class="grid">
 <div><label>Nome completo *</label><input id="cadNome" placeholder="Ex: Maria Silva"></div>
 <div><label>Apelido (opcional)</label><input id="cadApelido" placeholder="Ex: Mari"></div>
 <div><label>Data de nascimento *</label><input id="cadNasc" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off"></div>
@@ -87,7 +54,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 <p class="muted small">Um cria a sala, os outros entram com o código. Todo mundo responde junto, ranking ao vivo. Só o anfitrião avança.</p>
 <div class="grid"><div><label>Seu nome na sala</label><input id="salaNome" placeholder="Ex: Maria"></div><div><label>Código da sala</label><input id="salaCodigo" placeholder="Ex: CAP123" style="text-transform:uppercase"></div></div>
 <div class="actions"><button id="btnCriarSala" type="button">➕ Criar sala</button><button class="secondary" id="btnEntrarSala" type="button">Entrar na sala →</button><button class="secondary" id="btnSairSala" type="button" style="display:none">Sair da sala</button></div>
-<div id="salaInfo" class="sala-box hidden"><div class="muted small" style="text-align:center">Compartilhe este código no WhatsApp</div><div class="sala-codigo" id="salaCodigoExibir">—</div><p class="muted small" style="text-align:center">Status: <strong id="salaStatus"></strong> • Você é: <strong id="salaPapel"></strong></p><div><strong>Participantes (<span id="salaTotal">0</span>)</strong><div id="salaJogadores"></div></div><div class="actions"><button id="btnIniciarOnline" type="button" style="display:none">▶ Iniciar jogo online</button><button class="secondary" id="btnCopiarLink" type="button">📋 Copiar link da sala</button></div></div>
+<div id="salaInfo" class="sala-box hidden"><div class="muted small" style="text-align:center">Compartilhe este código no WhatsApp</div><div class="sala-codigo" id="salaCodigoExibir">—</div><p class="muted small" style="text-align:center">Status: <strong id="salaStatus"></strong> • Você é: <strong id="salaPapel"></strong></p><div><strong>Participantes (<span id="salaTotal">0</span>)</strong><div id="salaJogadores"></div></div><div class="actions"><button id="btnIniciarOnline" type="button" style="display:none">▶ Iniciar jogo online</button><button class="secondary" id="btnProximaOnline" type="button" style="display:none">Próxima pergunta →</button><button class="secondary" id="btnCopiarLink" type="button">📋 Copiar link da sala</button></div></div>
 <div id="onlineJogo" class="hidden"><div class="topline"><span id="onlineTurno"></span><span id="onlinePergunta"></span></div><div class="progress"><div id="onlineBarra"></div></div><div class="question" id="onlinePerguntaTexto"></div><div class="options" id="onlineOpcoes"></div><div id="onlineFeedback" class="hidden"></div><p class="muted small">Responderam: <strong id="onlineResp">0</strong> de <strong id="onlineTotal">0</strong> • <strong id="onlineTempo"></strong></p></div>
 <div id="onlineResultado" class="hidden"><h2>🏆 Ranking ao vivo</h2><table><thead><tr><th>Posição</th><th>Participante</th><th>Acertos</th><th>Erros</th></tr></thead><tbody id="onlineRanking"></tbody></table></div></section>
 </main><script>
@@ -95,7 +62,7 @@ var $=function(id){return document.getElementById(id)}; function esc(s){return S
 var CAPITAIS=[["Brasil","Brasília"],["Argentina","Buenos Aires"],["Chile","Santiago"],["Peru","Lima"],["Colômbia","Bogotá"],["Venezuela","Caracas"],["Equador","Quito"],["Bolívia","Sucre"],["Paraguai","Assunção"],["Uruguai","Montevidéu"],["México","Cidade do México"],["Estados Unidos","Washington"],["Canadá","Ottawa"],["Cuba","Havana"],["França","Paris"],["Alemanha","Berlim"],["Itália","Roma"],["Espanha","Madri"],["Portugal","Lisboa"],["Reino Unido","Londres"],["Irlanda","Dublin"],["Holanda","Amsterdã"],["Bélgica","Bruxelas"],["Suíça","Berna"],["Áustria","Viena"],["Grécia","Atenas"],["Turquia","Ancara"],["Rússia","Moscou"],["Ucrânia","Kiev"],["Polônia","Varsóvia"],["Suécia","Estocolmo"],["Noruega","Oslo"],["Dinamarca","Copenhague"],["Finlândia","Helsinque"],["Japão","Tóquio"],["China","Pequim"],["Índia","Nova Délhi"],["Egito","Cairo"],["África do Sul","Pretória"],["Austrália","Camberra"]];
 var cadastrados=[]; try{cadastrados=JSON.parse(localStorage.getItem('dc_cadastrados')||'[]')}catch(e){cadastrados=[]}
 var editandoId=null,jogadores=[],perguntas=[],indiceJogador=0,indicePergunta=0,resultados=[];
-function salvarLS(){localStorage.setItem('dc_cadastrados',JSON.stringify(cadastrados))}
+function salvarLS(){ localStorage.setItem('dc_cadastrados',JSON.stringify(cadastrados)); try{ if(db){ db.ref('desafio-capitais/participantes').set(cadastrados); } }catch(e){} }
 function parseBR(v){var m=(v||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return'';var d=+m[1],mo=+m[2],a=+m[3];if(d<1||d>31||mo<1||mo>12||a<1900||a>2100)return'';var dt=new Date(a,mo-1,d);if(dt.getDate()!==d||dt.getMonth()!==mo-1)return'';return a+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
 function formataBR(iso){if(!iso)return'';if(iso.indexOf('/')>-1)return iso;var m=iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:iso}
 function calcIdade(iso){var p=iso.split('-');var n=new Date(+p[0],+p[1]-1,+p[2]);var h=new Date();var id=h.getFullYear()-n.getFullYear();var md=h.getMonth()-n.getMonth();if(md<0||(md===0&&h.getDate()<n.getDate()))id--;return id}
@@ -138,18 +105,34 @@ $('salaTotal').textContent=lista.length;$('salaJogadores').innerHTML=lista.map(f
 $('salaStatus').textContent=salaDados.status==='lobby'?'Aguardando':salaDados.status==='playing'?'Jogando':'Fim';$('onlineResp').textContent=lista.filter(function(p){return p.answered}).length;$('onlineTotal').textContent=lista.length;
 if(salaDados.status==='playing')mostrarPerguntaOnline();
 if(salaDados.status==='finished'){clearInterval(tempoTimer);$('onlineJogo').classList.add('hidden');$('onlineResultado').classList.remove('hidden');$('salaInfo').classList.remove('hidden');$('onlineRanking').innerHTML=lista.map(function(r,i){return '<tr><td>'+(i+1)+'º</td><td>'+esc(r.nome)+'</td><td>'+r.correct+'</td><td>'+r.wrong+'</td></tr>'}).join('')}
-
+$('btnProximaOnline').style.display=(souAnfitriao&&salaDados.status==='playing')?'inline-block':'none'})}
 function mostrarPerguntaOnline(){var q=salaDados.questions[salaDados.currentIndex];if(!q)return;$('salaInfo').classList.add('hidden');$('onlineResultado').classList.add('hidden');$('onlineJogo').classList.remove('hidden');$('onlineTurno').textContent='Sala '+salaCodigo+' • '+nomeOnline();$('onlinePergunta').textContent='Pergunta '+(salaDados.currentIndex+1)+' de '+salaDados.questions.length;$('onlineBarra').style.width=(salaDados.currentIndex/salaDados.questions.length*100)+'%';$('onlinePerguntaTexto').textContent='Qual é a capital de '+q.country+'?';var eu=salaDados.players&&salaDados.players[meuIdOnline];var fb=$('onlineFeedback');fb.className='hidden';fb.textContent='';$('onlineOpcoes').innerHTML='';q.options.forEach(function(opt){var b=document.createElement('button');b.className='option';b.textContent=opt;b.disabled=!!(eu&&eu.answered);if(eu&&eu.answered&&opt===q.capital)b.classList.add('correct');b.onclick=function(){responderOnline(opt,b)};$('onlineOpcoes').appendChild(b)});clearInterval(tempoTimer);tempoRestante=30;$('onlineTempo').textContent='30s';tempoTimer=setInterval(function(){tempoRestante--;if(tempoRestante<=0){clearInterval(tempoTimer);$('onlineTempo').textContent='Tempo esgotado — aguarde o anfitrião'}else $('onlineTempo').textContent=tempoRestante+'s'},1000)}
 function responderOnline(escolha,botao){var eu=salaDados.players&&salaDados.players[meuIdOnline];if(!eu||eu.answered)return;var q=salaDados.questions[salaDados.currentIndex];var certa=escolha===q.capital;Array.prototype.forEach.call($('onlineOpcoes').children,function(b){b.disabled=true;if(b.textContent===q.capital)b.classList.add('correct')});if(!certa)botao.classList.add('wrong');var fb=$('onlineFeedback');fb.textContent=certa?'✓ Correta!':'✗ Correta: '+q.capital;fb.className=certa?'feedback good':'feedback bad';fb.classList.remove('hidden');db.ref('desafio-capitais/salas/'+salaCodigo+'/players/'+meuIdOnline).update({correct:eu.correct+(certa?1:0),wrong:eu.wrong+(certa?0:1),answered:true})}
-$('btnInstalarTablet').onclick=function(){ if(deferred){ deferred.prompt(); return; } $('boxInstalar').classList.toggle('hidden'); };
-$('btnFecharInstalar').onclick=function(){ $('boxInstalar').classList.add('hidden'); };
 $('btnMenu').onclick=function(){$('sidebar').classList.add('open');$('overlay').classList.add('show')};
 $('overlay').onclick=fecharMenu;
 document.querySelectorAll('[data-tela]').forEach(function(b){b.onclick=function(){irPara(b.getAttribute('data-tela'))}});
 $('atalhoNovo').onclick=function(){irPara('cadastros');setTimeout(function(){$('cadNome').focus()},100)};
 $('cadNasc').addEventListener('input',function(e){var v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.replace(/^(\d{2})(\d{2})(\d{0,4})$/,'$1/$2/$3');else if(v.length>2)v=v.replace(/^(\d{2})(\d{0,2})$/,'$1/$2');e.target.value=v;var iso=parseBR(v);if(iso)$('cadIdade').value=calcIdade(iso)});
 $('cadTel').addEventListener('input',function(e){var v=e.target.value.replace(/\D/g,'').slice(0,11);if(v.length>10)v=v.replace(/^(\d{2})(\d{5})(\d{0,4})$/,'($1) $2-$3');else if(v.length>6)v=v.replace(/^(\d{2})(\d{4})(\d{0,4})$/,'($1) $2-$3');else if(v.length>2)v=v.replace(/^(\d{2})(\d*)$/,'($1) $2');e.target.value=v});
-$('btnSalvar').onclick=function(){var nome=$('cadNome').value.trim();if(!nome){alert('Informe o nome.');$('cadNome').focus();return}var iso=parseBR($('cadNasc').value.trim());if(!iso){alert('Digite DD/MM/AAAA. Ex: 15/03/1990');$('cadNasc').focus();return}var tel=$('cadTel').value.trim();if(!tel){alert('Informe o WhatsApp.');return}var idade=calcIdade(iso);if(idade<0||idade>120){alert('Confira a data.');return}var dados={id:editandoId||('p'+Date.now()),nome:nome,apelido:$('cadApelido').value.trim(),nascimento:iso,idade:String(idade),telefone:tel};if(editandoId)cadastrados=cadastrados.map(function(p){return p.id===editandoId?dados:p});else cadastrados.push(dados);salvarLS();renderCadastrados();renderJogadores();atualizarTrava();limparForm();var m=$('msgCadastro');m.textContent='✅ Salvo com sucesso!';m.classList.remove('hidden');setTimeout(function(){m.classList.add('hidden')},3000)};
+$('btnSalvar').onclick=function(){var nome=$('cadNome').value.trim();if(!nome){alert('Informe o nome.');$('cadNome').focus();return}var iso=parseBR($('cadNasc').value.trim());if(!iso){alert('Digite DD/MM/AAAA. Ex: 15/03/1990');$('cadNasc').focus();return}var tel=$('cadTel').value.trim();if(!tel){alert('Informe o WhatsApp.');return}var idade=calcIdade(iso);if(idade<0||idade>120){alert('Confira a data.');return}var dados={id:editandoId||('p'+Date.now()),nome:nome,apelido:$('cadApelido').value.trim(),nascimento:iso,idade:String(idade),telefone:tel};if(editandoId)cadastrados=cadastrados.map(function(p){return p.id===editandoId?dados:p});else cadastrados.push(dados);salvarLS();// Carrega participantes do BANCO (Firebase) - não perde ao atualizar ou desinstalar
+function carregarParticipantesDoBanco(){
+  if(!db){ renderCadastrados(); renderJogadores(); atualizarTrava(); return; }
+  db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+    var doBanco = snap.val();
+    if(doBanco && doBanco.length){
+      cadastrados = Array.isArray(doBanco) ? doBanco : Object.values(doBanco);
+      localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+    }
+    renderCadastrados(); renderJogadores(); atualizarTrava();
+    // Fica ouvindo: se outro celular cadastrar, aparece aqui também
+    db.ref('desafio-capitais/participantes').on('value', function(s2){
+      var v = s2.val(); if(!v) return;
+      var lista = Array.isArray(v) ? v : Object.values(v);
+      if(JSON.stringify(lista) !== JSON.stringify(cadastrados)){ cadastrados = lista; localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados)); renderCadastrados(); renderJogadores(); atualizarTrava(); }
+    });
+  }).catch(function(){ renderCadastrados(); renderJogadores(); atualizarTrava(); });
+}
+carregarParticipantesDoBanco();limparForm();var m=$('msgCadastro');m.textContent='✅ Salvo com sucesso!';m.classList.remove('hidden');setTimeout(function(){m.classList.add('hidden')},3000)};
 $('btnCancelarEdicao').onclick=limparForm;$('btnLimpar').onclick=limparForm;
 $('btnExcluirTodos').onclick=function(){if(!confirm('Excluir todos?'))return;cadastrados=[];jogadores=[];salvarLS();renderCadastrados();renderJogadores();atualizarTrava()};
 $('btnAddTodos').onclick=function(){jogadores=cadastrados.map(function(p){return p.id});renderJogadores();irPara('competicao')};
@@ -162,12 +145,30 @@ $('btnCriarSala').onclick=function(){entrarSala(gerarCodigo(),true)};
 $('btnEntrarSala').onclick=function(){entrarSala($('salaCodigo').value,false)};
 $('btnSairSala').onclick=function(){if(salaCodigo&&db){db.ref('desafio-capitais/salas/'+salaCodigo+'/players/'+meuIdOnline).remove();db.ref('desafio-capitais/salas/'+salaCodigo).off('value')}salaCodigo='';$('salaInfo').classList.add('hidden');$('onlineJogo').classList.add('hidden');$('onlineResultado').classList.add('hidden');$('btnSairSala').style.display='none'};
 $('btnIniciarOnline').onclick=function(){if(!souAnfitriao)return;var u={status:'playing',currentIndex:0};Object.keys(salaDados.players||{}).forEach(function(id){u['players/'+id+'/answered']=false;u['players/'+id+'/correct']=0;u['players/'+id+'/wrong']=0});db.ref('desafio-capitais/salas/'+salaCodigo).update(u)};
-Object.keys(salaDados.players||{}).forEach(function(id){u['players/'+id+'/answered']=false});db.ref('desafio-capitais/salas/'+salaCodigo).update(u)};
+$('btnProximaOnline').onclick=function(){if(!souAnfitriao)return;var idx=salaDados.currentIndex+1;if(idx>=salaDados.questions.length){db.ref('desafio-capitais/salas/'+salaCodigo).update({status:'finished'});return}var u={currentIndex:idx};Object.keys(salaDados.players||{}).forEach(function(id){u['players/'+id+'/answered']=false});db.ref('desafio-capitais/salas/'+salaCodigo).update(u)};
 $('btnCopiarLink').onclick=function(){var link=location.href.split('#')[0]+'#sala='+salaCodigo;if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){alert('Link copiado!')});else prompt('Copie:',link)};
 var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('btnInstalar').style.display='block'});
 $('btnInstalar').onclick=function(){if(deferred)deferred.prompt()};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=10').catch(function(){})}
-renderCadastrados();renderJogadores();atualizarTrava();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=6').catch(function(){})}
+// Carrega participantes do BANCO (Firebase) - não perde ao atualizar ou desinstalar
+function carregarParticipantesDoBanco(){
+  if(!db){ renderCadastrados(); renderJogadores(); atualizarTrava(); return; }
+  db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+    var doBanco = snap.val();
+    if(doBanco && doBanco.length){
+      cadastrados = Array.isArray(doBanco) ? doBanco : Object.values(doBanco);
+      localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+    }
+    renderCadastrados(); renderJogadores(); atualizarTrava();
+    // Fica ouvindo: se outro celular cadastrar, aparece aqui também
+    db.ref('desafio-capitais/participantes').on('value', function(s2){
+      var v = s2.val(); if(!v) return;
+      var lista = Array.isArray(v) ? v : Object.values(v);
+      if(JSON.stringify(lista) !== JSON.stringify(cadastrados)){ cadastrados = lista; localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados)); renderCadastrados(); renderJogadores(); atualizarTrava(); }
+    });
+  }).catch(function(){ renderCadastrados(); renderJogadores(); atualizarTrava(); });
+}
+carregarParticipantesDoBanco();
 if(location.hash.indexOf('#sala=')===0){$('salaCodigo').value=location.hash.replace('#sala=','');irPara('online')}
 else if(primeiroAcesso()){irPara('cadastros')}else{irPara('competicao')}
 </script></body></html>
