@@ -43,7 +43,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 <button class="install" id="btnInstalar" type="button" style="display:none">📲 Instalar app</button>
 <button class="install" id="btnInstalarTablet" type="button" style="background:#fff;color:#172b62">📲 Instalar no celular / tablet</button>
 <div id="boxInstalar" class="hidden" style="background:#ffffff22;border-radius:12px;padding:12px;margin-top:10px;font-size:.82rem;line-height:1.5"><strong>📱 Android:</strong><br>Chrome → 3 pontinhos ⋮ → Instalar app<br><br><strong>🍎 iPad / iPhone:</strong><br>Safari → Compartilhar ⬆️ → Adicionar à Tela de Início<br><br><button id="btnFecharInstalar" type="button" style="background:#fff;color:#172b62;border:0;border-radius:8px;padding:8px 12px;font-weight:700;width:100%">Entendi</button></div></aside>
-<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 13 • TUDO JUNTO + BANCO QUE NÃO PERDE CADASTRO 💾</p>
+<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 14 • TUDO JUNTO + BANCO QUE NÃO PERDE CADASTRO 💾</p>
 <section id="tela-cadastros" class="card"><div id="bannerPrimeiro" class="primeiro hidden">👋 <strong>Bem-vindo! Primeiro passo obrigatório:</strong><br>Cadastre o primeiro participante para entrar no app.</div>
 <h2>👥 Cadastro de participante</h2><div class="grid">
 <div><label>Nome completo *</label><input id="cadNome" placeholder="Ex: Maria Silva"></div>
@@ -165,7 +165,7 @@ $('btnWhatsSala').onclick=enviarWhatsSala;
 $('btnCopiarLink').onclick=function(){var link=location.href.split('#')[0]+'#sala='+salaCodigo;if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){alert('Link copiado!')});else prompt('Copie:',link)};
 var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('btnInstalar').style.display='block'});
 $('btnInstalar').onclick=function(){if(deferred)deferred.prompt()};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13').catch(function(){})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=14').catch(function(){})}
 renderCadastrados();renderJogadores();atualizarTrava();
 if(location.hash.indexOf('#sala=')===0){$('salaCodigo').value=location.hash.replace('#sala=','');irPara('online')}
 else if(primeiroAcesso()){irPara('cadastros')}else{irPara('competicao')}
