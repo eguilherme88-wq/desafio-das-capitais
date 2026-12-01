@@ -26,7 +26,10 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 .badge.ativo{background:#e6f7ec;color:#1d6f3d}
 .badge.inativo{background:#fde8e8;color:#a62633}
 .admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #e5e8f2;border-radius:12px;margin-top:8px;flex-wrap:wrap}
-.admin-row.desativado{background:#fafafa;opacity:.75;border-style:dashed}
+.admin-row.desativado{background:#fafafa;opacity:.78;border-style:dashed}
+.login-gate{position:fixed;inset:0;background:linear-gradient(135deg,#172b62,#0f1d42);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.login-card{background:#fff;border-radius:20px;padding:26px;max-width:440px;width:100%;box-shadow:0 20px 50px #0006}
+.user-pill{background:#ffffff1a;border:1px solid #ffffff33;border-radius:10px;padding:10px;margin-top:12px;font-size:.82rem;line-height:1.4}
 @media(max-width:860px){.topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:60;background:#172b62;color:#fff;padding:10px 14px}.hamburger{background:#fff;color:#172b62;border:0;border-radius:10px;width:46px;height:46px;font-size:1.4rem;font-weight:800}.sidebar{transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px #0008}.sidebar.open{transform:translateX(0)}.overlay{position:fixed;inset:0;background:#0008;z-index:90;display:none}.overlay.show{display:block}.main{margin-left:0;padding:14px}.grid{grid-template-columns:1fr}}
 .cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .cont-grid label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d5dae8;border-radius:10px;padding:10px;font-weight:400!important;font-size:.88rem;min-height:46px;cursor:pointer;line-height:1.2}
@@ -36,9 +39,56 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 @media(max-width:860px){.main{padding:10px}.card{padding:14px}.actions{flex-direction:column}.actions button{width:100%}.sala-codigo{font-size:1.6rem;letter-spacing:.15em;word-break:break-all}.grid{grid-template-columns:1fr!important}input,select{font-size:16px}}
 @media(max-width:480px){.cont-grid{grid-template-columns:1fr}}
 </style></head><body>
+
+<!-- TELA DE ACESSO POR NÚMERO DE CELULAR -->
+<div id="gateAcesso" class="login-gate">
+  <div class="login-card">
+    <div style="text-align:center;margin-bottom:14px">
+      <div style="font-size:2.4rem">🌍</div>
+      <h2 style="color:#172b62;margin:4px 0">Desafio das Capitais</h2>
+      <p class="muted small" style="margin:0">Informe seu número de celular cadastrado para acessar o aplicativo.</p>
+    </div>
+
+    <div id="gateLoginForm">
+      <label style="display:block;font-weight:700;font-size:.85rem;margin-bottom:6px">Número do Celular / WhatsApp *</label>
+      <input id="gateTel" type="tel" inputmode="tel" placeholder="(47) 99999-9999" autocomplete="tel">
+      <div class="actions">
+        <button id="btnGateEntrar" type="button" style="width:100%">📲 Entrar no App</button>
+      </div>
+      <div id="gateErro" class="feedback bad hidden" style="font-size:.88rem"></div>
+
+      <hr style="border:0;border-top:1px solid #e5e8f2;margin:18px 0">
+      <div style="text-align:center">
+        <p class="muted small" style="margin:0 0 8px">Ainda não tem cadastro ou é o primeiro acesso?</p>
+        <button id="btnGateMostrarCadastro" type="button" style="background:#e8ecf6;color:#172b62;border:0;border-radius:10px;padding:10px 14px;font-weight:700;width:100%">➕ Cadastrar meu celular</button>
+        <button id="btnGateAdmin" type="button" style="background:transparent;color:#6b7694;border:0;margin-top:10px;font-size:.82rem;text-decoration:underline">🛡️ Acesso Administrador</button>
+      </div>
+    </div>
+
+    <div id="gateCadastroForm" class="hidden">
+      <h3 style="margin:0 0 8px;color:#172b62">➕ Novo Cadastro</h3>
+      <div style="display:grid;gap:10px">
+        <div><label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:4px">Nome completo *</label><input id="gCadNome" placeholder="Ex: Maria Silva"></div>
+        <div><label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:4px">Apelido (opcional)</label><input id="gCadApelido" placeholder="Ex: Mari"></div>
+        <div><label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:4px">Data de nascimento *</label><input id="gCadNasc" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10"></div>
+        <div><label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:4px">Celular / WhatsApp *</label><input id="gCadTel" type="tel" placeholder="(47) 99999-9999"></div>
+      </div>
+      <div class="actions">
+        <button id="btnGateSalvarCad" type="button" style="width:100%">💾 Salvar e Entrar</button>
+        <button id="btnGateVoltarLogin" type="button" class="secondary" style="width:100%">← Voltar para login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="topbar"><button class="hamburger" id="btnMenu" type="button">&#9776;</button><div><div style="font-weight:800">🌍 Desafio das Capitais</div><div style="font-size:.78rem;color:#c8d4ff">Toque em ☰ para abrir o menu</div></div></div>
 <div class="overlay" id="overlay"></div>
 <aside class="sidebar" id="sidebar"><div class="brand">🌍 Desafio das Capitais<small>Conhecimento geográfico</small></div>
+<div id="sidebarUserBox" class="user-pill hidden">
+  <div>👤 <strong id="sidebarUserNome">—</strong></div>
+  <div style="color:#b9c4ef;font-size:.78rem" id="sidebarUserTel">—</div>
+  <button id="btnTrocarUsuario" type="button" style="margin-top:6px;background:#ffffff22;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:.75rem;font-weight:700">🔄 Trocar celular / Sair</button>
+</div>
 <div class="menu-label">Menu</div>
 <button class="menu-btn" id="menuCompeticao" data-tela="competicao" type="button">🎮 <span>Competição</span></button>
 <button class="menu-btn" id="menuCadastros" data-tela="cadastros" type="button">👥 <span>Cadastros</span><span class="count" id="menuCount">0</span></button>
@@ -49,7 +99,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 <button class="install" id="btnInstalar" type="button" style="display:none">📲 Instalar app</button>
 <button class="install" id="btnInstalarTablet" type="button" style="background:#fff;color:#172b62">📲 Instalar no celular / tablet</button>
 <div id="boxInstalar" class="hidden" style="background:#ffffff22;border-radius:12px;padding:12px;margin-top:10px;font-size:.82rem;line-height:1.5"><div id="instAndroid"><strong>📱 Android:</strong><br>Chrome → 3 pontinhos ⋮ → Instalar app<br><br></div><div id="instIOS"><strong>🍎 iPad / iPhone (use o Safari):</strong><br>1. Toque em Compartilhar ⬆️ (barra do Safari)<br>2. Role e toque em <b>Adicionar à Tela de Início</b><br>3. Toque em <b>Adicionar</b><br><br></div><button id="btnFecharInstalar" type="button" style="background:#fff;color:#172b62;border:0;border-radius:8px;padding:8px 12px;font-weight:700;width:100%">Entendi</button></div></aside>
-<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 16 • 194 CAPITAIS • ADMIN & SALA ÚNICA 🛡️</p>
+<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 18 • ACESSO POR CELULAR & ADMIN SEGURO 🔐</p>
 
 <!-- TELA CADASTROS -->
 <section id="tela-cadastros" class="card"><div id="bannerPrimeiro" class="primeiro hidden">👋 <strong>Bem-vindo! Primeiro passo obrigatório:</strong><br>Cadastre o primeiro participante para entrar no app.</div>
@@ -85,7 +135,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 <!-- TELA ADMINISTRADOR -->
 <section id="tela-admin" class="card hidden">
 <h2>🛡️ Painel do Administrador</h2>
-<p class="muted small">Gerencie todos os participantes cadastrados no banco de dados: visualize, ative/desative ou exclua.</p>
+<p class="muted small">Gerencie todos os participantes cadastrados no banco de dados e a senha de acesso administrativo.</p>
 
 <div id="adminLoginBox" class="config-box">
   <label style="font-weight:700;font-size:.9rem">Senha de Administrador</label>
@@ -93,24 +143,39 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
     <div><input id="adminSenhaInput" type="password" placeholder="Digite a senha de administrador"></div>
     <div style="display:flex;align-items:center"><button id="btnEntrarAdmin" type="button" style="background:#172b62;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;width:100%">🔓 Acessar Painel</button></div>
   </div>
-  <p class="muted small" style="margin-top:8px">Senha padrão inicial: <strong>admin123</strong></p>
+  <p id="hintSenhaPadrao" class="muted small" style="margin-top:8px">Senha padrão inicial: <strong>admin123</strong></p>
 </div>
 
 <div id="adminPainelBox" class="hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#eef2ff;padding:12px;border-radius:12px;margin-top:12px">
+  <!-- TROCA DE SENHA DO ADMINISTRADOR -->
+  <div class="config-box" style="background:#fff8e6;border:1px solid #f5df9d">
+    <h3 style="margin:0 0 6px;font-size:1rem;color:#172b62">🔑 Alterar Senha do Administrador</h3>
+    <p id="avisoSenhaPadrao" class="muted small" style="margin:0 0 10px">Você ainda está usando a senha padrão inicial. Após alterá-la, a senha padrão deixará de existir.</p>
+    <div class="grid" style="margin-top:6px">
+      <div><label>Nova senha *</label><input id="adminNovaSenha" type="password" placeholder="Mínimo 4 caracteres"></div>
+      <div><label>Confirmar nova senha *</label><input id="adminConfirmaSenha" type="password" placeholder="Repita a nova senha"></div>
+    </div>
+    <div class="actions" style="margin-top:10px">
+      <button id="btnSalvarNovaSenha" type="button">💾 Salvar nova senha</button>
+    </div>
+    <p id="msgSenhaAdmin" class="feedback good hidden"></p>
+  </div>
+
+  <!-- RESUMO E CONTROLES DOS PARTICIPANTES -->
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#eef2ff;padding:12px;border-radius:12px;margin-top:14px">
     <div>
       <strong>Total cadastrados:</strong> <span id="adminTotalCount">0</span> •
       <span style="color:#1d6f3d"><strong>Ativos:</strong> <span id="adminAtivosCount">0</span></span> •
       <span style="color:#a62633"><strong>Desativados:</strong> <span id="adminInativosCount">0</span></span>
     </div>
     <div class="actions" style="margin-top:0">
-      <button class="secondary" id="btnAtualizarAdmin" type="button">🔄 Atualizar lista</button>
+      <button class="secondary" id="btnAtualizarAdmin" type="button">🔄 Sincronizar banco</button>
       <button class="secondary" id="btnSairAdmin" type="button">🔒 Sair do Admin</button>
     </div>
   </div>
 
   <div style="margin-top:12px">
-    <input id="adminBusca" placeholder="🔍 Filtrar por nome, apelido ou telefone...">
+    <input id="adminBusca" placeholder="🔍 Filtrar todos os participantes por nome, apelido ou celular...">
   </div>
 
   <div id="adminListaParticipantes" style="margin-top:12px"></div>
@@ -118,13 +183,31 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 </section>
 
 </main><script>
-var SENHA_ADMIN = 'admin123'; // Altere aqui se desejar outra senha de administrador
+var SENHA_PADRAO_INICIAL = 'admin123';
+var adminSenhaAtual = localStorage.getItem('dc_admin_senha') || SENHA_PADRAO_INICIAL;
+var adminSenhaFoiAlterada = localStorage.getItem('dc_admin_senha_alterada') === '1';
 var adminAutenticado = false;
+var participanteLogado = null;
+var pendenciaLinkSala = '';
 
 var $=function(id){return document.getElementById(id)}; function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function normNome(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
+function normTel(s){return String(s||'').replace(/\D/g,'')}
+function mascaraTel(v){v=String(v||'').replace(/\D/g,'').slice(0,11);if(v.length>10)return v.replace(/^(\d{2})(\d{5})(\d{0,4})$/,'($1) $2-$3');if(v.length>6)return v.replace(/^(\d{2})(\d{4})(\d{0,4})$/,'($1) $2-$3');if(v.length>2)return v.replace(/^(\d{2})(\d*)$/,'($1) $2');return v}
 
-// ID persistente do dispositivo para evitar entrar 2x na mesma sala pelo mesmo aparelho
+function atualizarAvisoSenhaPadrao(){
+  var hint = $('hintSenhaPadrao');
+  var aviso = $('avisoSenhaPadrao');
+  if(hint) hint.classList.toggle('hidden', adminSenhaFoiAlterada);
+  if(aviso){
+    if(adminSenhaFoiAlterada){
+      aviso.textContent = '✅ Senha personalizada ativa. A senha padrão inicial foi removida.';
+    } else {
+      aviso.textContent = '⚠️ Você ainda está usando a senha padrão inicial. Após alterá-la, a senha padrão desaparecerá.';
+    }
+  }
+}
+
 var deviceId = localStorage.getItem('dc_device_id');
 if(!deviceId){ deviceId = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8); localStorage.setItem('dc_device_id', deviceId); }
 
@@ -133,7 +216,6 @@ function filtrarCapitais(ids){ if(!ids||!ids.length) return CAPITAIS.slice(); re
 function continentesSelecionados(prefix){ var els=document.querySelectorAll('[data-cont-'+prefix+']:checked'); var v=[]; els.forEach(function(e){v.push(e.value)}); return v; }
 var perguntaInicio=0;
 var cadastrados=[]; try{cadastrados=JSON.parse(localStorage.getItem('dc_cadastrados')||'[]')}catch(e){cadastrados=[]}
-// Garante flag ativo por padrão nos registros antigos
 cadastrados.forEach(function(p){ if(typeof p.ativo === 'undefined') p.ativo = true; });
 
 var editandoId=null,jogadores=[],perguntas=[],indiceJogador=0,indicePergunta=0,resultados=[];
@@ -149,13 +231,42 @@ function fecharMenu(){$('sidebar').classList.remove('open');$('overlay').classLi
 function participantesAtivos(){return cadastrados.filter(function(p){return p.ativo !== false})}
 function primeiroAcesso(){return participantesAtivos().length===0}
 function atualizarTrava(){var precisa=primeiroAcesso();$('bannerPrimeiro').classList.toggle('hidden',!precisa);$('blocoLista').classList.toggle('hidden',cadastrados.length===0);$('menuCompeticao').disabled=precisa;$('menuResultado').disabled=precisa;$('menuCount').textContent=participantesAtivos().length}
-function irPara(tela){fecharMenu();if(tela!=='cadastros'&&tela!=='online'&&tela!=='admin'&&primeiroAcesso()){tela='cadastros';alert('Antes de continuar, cadastre ao menos um participante ativo.')}
-['cadastros','competicao','resultado','online','admin'].forEach(function(t){$('tela-'+t).classList.toggle('hidden',t!==tela)});
-document.querySelectorAll('.menu-btn').forEach(function(b){b.classList.remove('active')});
-var mapa={cadastros:'menuCadastros',competicao:'menuCompeticao',resultado:'menuResultado',online:'menuOnline',admin:'menuAdmin'};if(mapa[tela]&&$(mapa[tela]))$(mapa[tela]).classList.add('active');
-if(tela==='online'){setTimeout(function(){if(db)testarFirebase();else statusFirebase('❌ Firebase não inicializou.',false)},500)}
-if(tela==='admin' && adminAutenticado){ renderAdminLista(); }
-window.scrollTo({top:0,behavior:'smooth'})}
+
+function irPara(tela){
+  fecharMenu();
+  if(!participanteLogado && !adminAutenticado && tela !== 'admin'){
+    $('gateAcesso').classList.remove('hidden');
+    return;
+  }
+  if(tela!=='cadastros'&&tela!=='online'&&tela!=='admin'&&primeiroAcesso()){
+    tela='cadastros';
+    alert('Antes de continuar, cadastre ao menos um participante ativo.');
+  }
+  ['cadastros','competicao','resultado','online','admin'].forEach(function(t){$('tela-'+t).classList.toggle('hidden',t!==tela)});
+  document.querySelectorAll('.menu-btn').forEach(function(b){b.classList.remove('active')});
+  var mapa={cadastros:'menuCadastros',competicao:'menuCompeticao',resultado:'menuResultado',online:'menuOnline',admin:'menuAdmin'};
+  if(mapa[tela]&&$(mapa[tela]))$(mapa[tela]).classList.add('active');
+  if(tela==='online'){
+    if(participanteLogado && !$('salaNome').value.trim()){
+      $('salaNome').value = participanteLogado.apelido || participanteLogado.nome;
+    }
+    setTimeout(function(){if(db)testarFirebase();else statusFirebase('❌ Firebase não inicializou.',false)},500);
+  }
+  if(tela==='admin'){
+    atualizarAvisoSenhaPadrao();
+    if(adminAutenticado){
+      $('adminLoginBox').classList.add('hidden');
+      $('adminPainelBox').classList.remove('hidden');
+      carregarParticipantesDoBanco(true);
+      renderAdminLista();
+    } else {
+      $('adminLoginBox').classList.remove('hidden');
+      $('adminPainelBox').classList.add('hidden');
+    }
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function limparForm(){editandoId=null;$('cadNome').value='';$('cadApelido').value='';$('cadNasc').value='';$('cadIdade').value='';$('cadTel').value='';$('btnCancelarEdicao').style.display='none'}
 function renderCadastrados(){var el=$('listaParticipantes');if(!cadastrados.length){el.innerHTML='<p class="muted">Nenhum participante.</p>';return}
 el.innerHTML=cadastrados.map(function(p){
@@ -181,10 +292,18 @@ var db=null,salaCodigo='',meuIdOnline='',souAnfitriao=false,salaDados=null,tempo
 try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database()}catch(e){db=null}
 function statusFirebase(msg,ok){var el=$('statusFirebase');if(!el)return;el.textContent=msg;el.style.background=ok?'#e6f7ec':'#fde8e8';el.style.borderColor=ok?'#2e9e5b':'#c23b48'}
 function testarFirebase(){if(!db){statusFirebase('❌ Firebase não inicializou. Confira os 2 scripts no topo do arquivo.',false);return}statusFirebase('🔄 Testando... escrevendo no banco...',false);var ref=db.ref('desafio-capitais/teste-conexao');ref.set({quando:new Date().toISOString(),ok:true}).then(function(){return ref.once('value')}).then(function(s){if(s.exists())statusFirebase('✅ CONECTADO AO FIREBASE! Banco funcionando. Pode criar a sala.',true);else statusFirebase('❌ Escreveu mas não leu. Veja as Regras do banco.',false)}).catch(function(e){statusFirebase('❌ ERRO: '+(e&&e.message?e.message:e)+'. Causa mais comum: Regras bloqueando. Deixe read/write = true.',false)})}
-function nomeOnline(){var v=$('salaNome').value.trim();if(v)return v;var ativos=participantesAtivos();if(ativos.length)return ativos[0].apelido||ativos[0].nome;return'Jogador'}
+function nomeOnline(){
+  var v=$('salaNome').value.trim();
+  if(v) return v;
+  if(participanteLogado) return participanteLogado.apelido || participanteLogado.nome;
+  var ativos=participantesAtivos();
+  if(ativos.length) return ativos[0].apelido||ativos[0].nome;
+  return 'Jogador';
+}
 function gerarCodigo(){var L='ABCDEFGHJKMNPQRSTUVWXYZ',c='CAP';for(var i=0;i<3;i++)c+=L[Math.floor(Math.random()*L.length)];return c}
 
 function usuarioEstaDesativado(nome){
+  if(participanteLogado && participanteLogado.ativo === false) return true;
   var n = normNome(nome);
   if(!n) return false;
   var enc = cadastrados.find(function(p){
@@ -202,7 +321,6 @@ function entrarSala(codigo,criar){
     nome = nDigitado;
   }
 
-  // Verifica se o participante foi desativado pelo Administrador
   if(usuarioEstaDesativado(nome)){
     alert('🚫 Seu cadastro está desativado pelo administrador. Entre em contato para reativação.');
     return;
@@ -211,7 +329,6 @@ function entrarSala(codigo,criar){
   salaCodigo=codigo.toUpperCase().trim();
   if(!salaCodigo){alert('Informe o código.');return}
 
-  // Se já está conectado nesta mesma sala localmente
   if(!criar && salaDados && salaCodigo === ($('salaCodigoExibir').textContent||'') && meuIdOnline && salaDados.players && salaDados.players[meuIdOnline]){
     alert('⚠️ Você já está conectado nesta sala!');
     return;
@@ -220,11 +337,13 @@ function entrarSala(codigo,criar){
   meuIdOnline='j'+Date.now().toString(36)+Math.floor(Math.random()*1000);
   souAnfitriao=criar;
   var ref=db.ref('desafio-capitais/salas/'+salaCodigo);
+  var telUsuario = participanteLogado ? normTel(participanteLogado.telefone) : '';
 
   var entrar=function(){
     ref.child('players/'+meuIdOnline).set({
       nome:nome,
       nomeNorm:normNome(nome),
+      telefoneNorm:telUsuario,
       deviceId:deviceId,
       correct:0,
       wrong:0,
@@ -261,14 +380,14 @@ function entrarSala(codigo,criar){
       var listaPlayers = Object.keys(playersObj).map(function(k){ return playersObj[k]; });
       var nomeBuscado = normNome(nome);
 
-      // Bloqueia entrada duplicada: mesmo nome OU mesmo dispositivo já na sala
       var jaExiste = listaPlayers.some(function(p){
         var pNorm = p.nomeNorm || normNome(p.nome);
-        return pNorm === nomeBuscado || (p.deviceId && p.deviceId === deviceId);
+        var mesmoTel = telUsuario && p.telefoneNorm && p.telefoneNorm === telUsuario;
+        return mesmoTel || pNorm === nomeBuscado || (p.deviceId && p.deviceId === deviceId);
       });
 
       if(jaExiste){
-        alert('🚫 Este usuário (ou dispositivo) já está dentro desta sala! Não é permitido entrar duas vezes na mesma sala.');
+        alert('🚫 Este usuário (ou celular/dispositivo) já está dentro desta sala! Não é permitido entrar duas vezes na mesma sala.');
         return;
       }
 
@@ -293,14 +412,26 @@ $('btnSincronizar').onclick=function(){ if(!db){ alert('Sem conexão com o banco
 
 function linkSala(){ return location.href.split('#')[0].split('?')[0]+'?sala='+salaCodigo; }
 function codigoDaUrl(u){ try{ var url=new URL(u,location.href); var c=url.searchParams.get('sala'); if(!c&&url.hash.indexOf('#sala=')===0)c=url.hash.slice(6); return c?c.toUpperCase().replace(/[^A-Z0-9]/g,''):''; }catch(e){ return ''; } }
-function abrirSalaPorLink(u){ var c=codigoDaUrl(u); if(!c)return false; $('salaCodigo').value=c; irPara('online'); mostrarBannerApp(); try{ history.replaceState(null,'',location.href.split('#')[0].split('?')[0]); }catch(e){} return true; }
+function abrirSalaPorLink(u){
+  var c=codigoDaUrl(u);
+  if(!c)return false;
+  $('salaCodigo').value=c;
+  pendenciaLinkSala = c;
+  try{ history.replaceState(null,'',location.href.split('#')[0].split('?')[0]); }catch(e){}
+  if(participanteLogado){
+    irPara('online');
+    mostrarBannerApp();
+  } else {
+    $('gateAcesso').classList.remove('hidden');
+  }
+  return true;
+}
 function mostrarBannerApp(){ var b=$('bannerApp'); if(!b||jaInstalado)return; var cod=$('salaCodigo').value; if(ehIOS){ b.innerHTML='🎮 <strong>Sala '+esc(cod)+'</strong><br><span class="small">O iPhone/iPad não permite que um link abra o app direto. Faça assim:<br>1. Toque em <b>Copiar código</b><br>2. Abra o app <b>Capitais</b> na tela inicial<br>3. Toque em <b>Colar código</b> e entre na sala</span><div class="actions"><button type="button" id="btnCopiarCod">📋 Copiar código</button></div>'; b.classList.remove('hidden'); $('btnCopiarCod').onclick=function(){ copiarTexto(cod); }; return; } b.innerHTML='🎮 <strong>Sala encontrada!</strong> Digite seu nome e toque em <b>Entrar na sala</b>.<br><span class="small muted">Já instalou o app? '+(ehIOS?'No iPhone/iPad os links abrem no Safari: abra o app pela tela inicial e digite o código acima.':'No Chrome toque em ⋮ → <b>Abrir no app</b>. Se abriu dentro do WhatsApp, toque em ⋮ → <b>Abrir no Chrome</b>.')+'</span>'; b.classList.remove('hidden'); }
 if('launchQueue' in window){ launchQueue.setConsumer(function(p){ if(p&&p.targetURL)abrirSalaPorLink(p.targetURL); }); }
 window.addEventListener('hashchange',function(){ abrirSalaPorLink(location.href); });
 function copiarTexto(t){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){alert('Código '+t+' copiado! Agora abra o app Capitais e toque em "Colar código".')}).catch(function(){prompt('Copie o código:',t)}); } else prompt('Copie o código:',t); }
 function colarCodigo(){ var ok=function(t){ var c=codigoDaUrl(t)||((String(t).toUpperCase().match(/CAP[A-Z0-9]{3}/)||[''])[0]); if(c){ $('salaCodigo').value=c; } else alert('Nenhum código de sala encontrado na área de transferência.'); }; if(navigator.clipboard&&navigator.clipboard.readText){ navigator.clipboard.readText().then(ok).catch(function(){ var t=prompt('Cole o código da sala:'); if(t)ok(t); }); } else { var t=prompt('Cole o código da sala:'); if(t)ok(t); } }
 
-// Mensagem do WhatsApp estruturada para facilitar copiar só o código ou a mensagem toda e colar direto no app
 function enviarWhatsSala(){
   if(!salaCodigo){ alert('Crie ou entre em uma sala primeiro.'); return; }
   var link=linkSala();
@@ -320,34 +451,209 @@ $('overlay').onclick=fecharMenu;
 document.querySelectorAll('[data-tela]').forEach(function(b){b.onclick=function(){irPara(b.getAttribute('data-tela'))}});
 $('atalhoNovo').onclick=function(){irPara('cadastros');setTimeout(function(){$('cadNome').focus()},100)};
 $('cadNasc').addEventListener('input',function(e){var apagando=!!(e.inputType&&e.inputType.indexOf('delete')===0);var d=e.target.value.replace(/\D/g,'').slice(0,8);var v=d;if(d.length>4)v=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);else if(d.length>2)v=d.slice(0,2)+'/'+d.slice(2)+(d.length===4&&!apagando?'/':'');else if(d.length===2&&!apagando)v=d+'/';e.target.value=v;var iso=parseBR(v);if(iso)$('cadIdade').value=calcIdade(iso)});
-$('cadTel').addEventListener('input',function(e){var v=e.target.value.replace(/\D/g,'').slice(0,11);if(v.length>10)v=v.replace(/^(\d{2})(\d{5})(\d{0,4})$/,'($1) $2-$3');else if(v.length>6)v=v.replace(/^(\d{2})(\d{4})(\d{0,4})$/,'($1) $2-$3');else if(v.length>2)v=v.replace(/^(\d{2})(\d*)$/,'($1) $2');e.target.value=v});
-$('btnSalvar').onclick=function(){var nome=$('cadNome').value.trim();if(!nome){alert('Informe o nome.');$('cadNome').focus();return}var iso=parseBR($('cadNasc').value.trim());if(!iso){alert('Digite DD/MM/AAAA. Ex: 15/03/1990');$('cadNasc').focus();return}var tel=$('cadTel').value.trim();if(!tel){alert('Informe o WhatsApp.');return}var idade=calcIdade(iso);if(idade<0||idade>120){alert('Confira a data.');return}var existente=editandoId?cadastrados.find(function(x){return x.id===editandoId}):null;var dados={id:editandoId||('p'+Date.now()),nome:nome,apelido:$('cadApelido').value.trim(),nascimento:iso,idade:String(idade),telefone:tel,ativo:existente?(existente.ativo!==false):true};if(editandoId)cadastrados=cadastrados.map(function(p){return p.id===editandoId?dados:p});else cadastrados.push(dados);salvarLS();carregarParticipantesDoBanco();limparForm();var m=$('msgCadastro');m.textContent='✅ Salvo com sucesso!';m.classList.remove('hidden');setTimeout(function(){m.classList.add('hidden')},3000)};
-function carregarParticipantesDoBanco(){
-  if(typeof db==='undefined' || !db){ renderCadastrados(); renderJogadores(); atualizarTrava(); return; }
-  try{ var locais=JSON.parse(localStorage.getItem('dc_cadastrados')||'[]'); if(locais && locais.length){ db.ref('desafio-capitais/participantes').once('value').then(function(s){ if(!s.exists() || !s.val() || (Array.isArray(s.val()) && !s.val().length)){ db.ref('desafio-capitais/participantes').set(locais); } }).catch(function(){}); } }catch(e){}
-  db.ref('desafio-capitais/participantes').once('value').then(function(snap){
-    var doBanco=snap.val();
-    if(doBanco && (Array.isArray(doBanco)? doBanco.length : Object.keys(doBanco).length)){
-      cadastrados = Array.isArray(doBanco) ? doBanco : Object.values(doBanco);
-      cadastrados.forEach(function(p){ if(typeof p.ativo === 'undefined') p.ativo = true; });
-      localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
-    }
-    renderCadastrados(); renderJogadores(); atualizarTrava(); if(adminAutenticado) renderAdminLista();
-    db.ref('desafio-capitais/participantes').on('value', function(s2){
-      var v=s2.val();
-      var lista = !v ? [] : (Array.isArray(v)? v : Object.values(v));
-      lista.forEach(function(p){ if(typeof p.ativo === 'undefined') p.ativo = true; });
-      if(JSON.stringify(lista)!==JSON.stringify(cadastrados)){
-        cadastrados=lista;
-        localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
-        renderCadastrados(); renderJogadores(); atualizarTrava();
-        if(adminAutenticado) renderAdminLista();
-      }
-    });
-  }).catch(function(){ renderCadastrados(); renderJogadores(); atualizarTrava(); });
+$('cadTel').addEventListener('input',function(e){e.target.value=mascaraTel(e.target.value)});
+
+// CONTROLE DE ACESSO PELO NÚMERO DO CELULAR
+$('gateTel').addEventListener('input',function(e){e.target.value=mascaraTel(e.target.value)});
+$('gCadTel').addEventListener('input',function(e){e.target.value=mascaraTel(e.target.value)});
+$('gCadNasc').addEventListener('input',function(e){var apagando=!!(e.inputType&&e.inputType.indexOf('delete')===0);var d=e.target.value.replace(/\D/g,'').slice(0,8);var v=d;if(d.length>4)v=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);else if(d.length>2)v=d.slice(0,2)+'/'+d.slice(2)+(d.length===4&&!apagando?'/':'');else if(d.length===2&&!apagando)v=d+'/';e.target.value=v});
+
+function concluirLoginParticipante(part){
+  participanteLogado = part;
+  localStorage.setItem('dc_usuario_tel', normTel(part.telefone));
+  $('gateAcesso').classList.add('hidden');
+  $('gateErro').classList.add('hidden');
+  $('sidebarUserBox').classList.remove('hidden');
+  $('sidebarUserNome').textContent = part.apelido || part.nome;
+  $('sidebarUserTel').textContent = '📱 ' + part.telefone;
+  $('salaNome').value = part.apelido || part.nome;
+
+  if(pendenciaLinkSala){
+    $('salaCodigo').value = pendenciaLinkSala;
+    pendenciaLinkSala = '';
+    irPara('online');
+    mostrarBannerApp();
+  } else {
+    irPara('competicao');
+  }
 }
 
-// LÓGICA DO PAINEL ADMINISTRADOR
+function tentarLoginPorCelular(telRaw, silencioso){
+  var telLimpo = normTel(telRaw);
+  if(telLimpo.length < 10){
+    if(!silencioso){
+      $('gateErro').textContent = '⚠️ Informe um número de celular válido com DDD (ex: (47) 99999-9999).';
+      $('gateErro').classList.remove('hidden');
+    }
+    return false;
+  }
+
+  var enc = cadastrados.find(function(p){ return normTel(p.telefone) === telLimpo; });
+  if(!enc){
+    if(!silencioso){
+      $('gateErro').textContent = '❌ Celular não encontrado. Verifique o número digitado ou clique em "Cadastrar meu celular".';
+      $('gateErro').classList.remove('hidden');
+    }
+    return false;
+  }
+
+  if(enc.ativo === false){
+    if(!silencioso){
+      $('gateErro').textContent = '🚫 Este participante está desativado pelo administrador. Acesso bloqueado.';
+      $('gateErro').classList.remove('hidden');
+    }
+    return false;
+  }
+
+  concluirLoginParticipante(enc);
+  return true;
+}
+
+$('btnGateEntrar').onclick = function(){
+  var val = $('gateTel').value;
+  if(db){
+    db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+      var doBanco = snap.val();
+      if(doBanco){
+        var lista = Array.isArray(doBanco) ? doBanco : Object.values(doBanco);
+        lista.forEach(function(p){ if(typeof p.ativo === 'undefined') p.ativo = true; });
+        cadastrados = lista;
+        localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+        renderCadastrados(); renderJogadores(); atualizarTrava();
+      }
+      tentarLoginPorCelular(val, false);
+    }).catch(function(){
+      tentarLoginPorCelular(val, false);
+    });
+  } else {
+    tentarLoginPorCelular(val, false);
+  }
+};
+$('gateTel').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('btnGateEntrar').click(); });
+
+$('btnGateMostrarCadastro').onclick = function(){
+  $('gateErro').classList.add('hidden');
+  $('gateLoginForm').classList.add('hidden');
+  $('gateCadastroForm').classList.remove('hidden');
+  if($('gateTel').value) $('gCadTel').value = $('gateTel').value;
+};
+$('btnGateVoltarLogin').onclick = function(){
+  $('gateCadastroForm').classList.add('hidden');
+  $('gateLoginForm').classList.remove('hidden');
+};
+$('btnGateAdmin').onclick = function(){
+  $('gateAcesso').classList.add('hidden');
+  irPara('admin');
+};
+
+$('btnGateSalvarCad').onclick = function(){
+  var nome = $('gCadNome').value.trim();
+  if(!nome){ alert('Informe seu nome completo.'); $('gCadNome').focus(); return; }
+  var iso = parseBR($('gCadNasc').value.trim());
+  if(!iso){ alert('Digite a data de nascimento no formato DD/MM/AAAA.'); $('gCadNasc').focus(); return; }
+  var tel = $('gCadTel').value.trim();
+  var telLimpo = normTel(tel);
+  if(telLimpo.length < 10){ alert('Informe um número de celular válido com DDD.'); $('gCadTel').focus(); return; }
+  var idade = calcIdade(iso);
+  if(idade < 0 || idade > 120){ alert('Confira a data de nascimento.'); return; }
+
+  var jaTemTel = cadastrados.find(function(p){ return normTel(p.telefone) === telLimpo; });
+  if(jaTemTel){
+    alert('Este número de celular já está cadastrado! Faça login diretamente com ele.');
+    $('gateTel').value = tel;
+    $('btnGateVoltarLogin').click();
+    return;
+  }
+
+  var novo = {
+    id: 'p' + Date.now(),
+    nome: nome,
+    apelido: $('gCadApelido').value.trim(),
+    nascimento: iso,
+    idade: String(idade),
+    telefone: tel,
+    ativo: true
+  };
+  cadastrados.push(novo);
+  salvarLS();
+  renderCadastrados(); renderJogadores(); atualizarTrava();
+  $('gateCadastroForm').classList.add('hidden');
+  $('gateLoginForm').classList.remove('hidden');
+  concluirLoginParticipante(novo);
+};
+
+$('btnTrocarUsuario').onclick = function(){
+  participanteLogado = null;
+  localStorage.removeItem('dc_usuario_tel');
+  $('sidebarUserBox').classList.add('hidden');
+  $('gateTel').value = '';
+  $('gateErro').classList.add('hidden');
+  $('gateCadastroForm').classList.add('hidden');
+  $('gateLoginForm').classList.remove('hidden');
+  $('gateAcesso').classList.remove('hidden');
+  fecharMenu();
+};
+
+$('btnSalvar').onclick=function(){var nome=$('cadNome').value.trim();if(!nome){alert('Informe o nome.');$('cadNome').focus();return}var iso=parseBR($('cadNasc').value.trim());if(!iso){alert('Digite DD/MM/AAAA. Ex: 15/03/1990');$('cadNasc').focus();return}var tel=$('cadTel').value.trim();if(normTel(tel).length<10){alert('Informe o WhatsApp com DDD.');return}var idade=calcIdade(iso);if(idade<0||idade>120){alert('Confira a data.');return}var existente=editandoId?cadastrados.find(function(x){return x.id===editandoId}):null;var dados={id:editandoId||('p'+Date.now()),nome:nome,apelido:$('cadApelido').value.trim(),nascimento:iso,idade:String(idade),telefone:tel,ativo:existente?(existente.ativo!==false):true};if(editandoId)cadastrados=cadastrados.map(function(p){return p.id===editandoId?dados:p});else cadastrados.push(dados);salvarLS();carregarParticipantesDoBanco(true);limparForm();var m=$('msgCadastro');m.textContent='✅ Salvo com sucesso!';m.classList.remove('hidden');setTimeout(function(){m.classList.add('hidden')},3000)};
+
+function normalizarListaParticipantes(raw){
+  if(!raw) return [];
+  var arr = Array.isArray(raw) ? raw : Object.keys(raw).map(function(k){
+    var item = raw[k];
+    if(item && typeof item === 'object' && !item.id) item.id = k;
+    return item;
+  });
+  return arr.filter(Boolean).map(function(p){
+    if(typeof p.ativo === 'undefined') p.ativo = true;
+    return p;
+  });
+}
+
+var listenerParticipantesAtivo = false;
+function carregarParticipantesDoBanco(forcarLeitura){
+  if(typeof db==='undefined' || !db){ renderCadastrados(); renderJogadores(); atualizarTrava(); if(adminAutenticado) renderAdminLista(); return; }
+  try{ var locais=JSON.parse(localStorage.getItem('dc_cadastrados')||'[]'); if(locais && locais.length){ db.ref('desafio-capitais/participantes').once('value').then(function(s){ if(!s.exists() || !s.val() || (Array.isArray(s.val()) && !s.val().length)){ db.ref('desafio-capitais/participantes').set(locais); } }).catch(function(){}); } }catch(e){}
+  db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+    var listaBanco = normalizarListaParticipantes(snap.val());
+    if(listaBanco.length){
+      cadastrados = listaBanco;
+      localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+    }
+    renderCadastrados(); renderJogadores(); atualizarTrava();
+    if(adminAutenticado) renderAdminLista();
+
+    if(participanteLogado){
+      var atualizado = cadastrados.find(function(x){ return x.id === participanteLogado.id || normTel(x.telefone) === normTel(participanteLogado.telefone); });
+      if(!atualizado || atualizado.ativo === false){
+        alert('🚫 Seu cadastro foi desativado ou removido pelo administrador.');
+        $('btnTrocarUsuario').click();
+      } else {
+        participanteLogado = atualizado;
+      }
+    }
+
+    if(!listenerParticipantesAtivo){
+      listenerParticipantesAtivo = true;
+      db.ref('desafio-capitais/participantes').on('value', function(s2){
+        var lista = normalizarListaParticipantes(s2.val());
+        if(JSON.stringify(lista)!==JSON.stringify(cadastrados)){
+          cadastrados=lista;
+          localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+          renderCadastrados(); renderJogadores(); atualizarTrava();
+          if(adminAutenticado) renderAdminLista();
+          if(participanteLogado){
+            var at = cadastrados.find(function(x){ return x.id === participanteLogado.id || normTel(x.telefone) === normTel(participanteLogado.telefone); });
+            if(!at || at.ativo === false){
+              alert('🚫 Seu cadastro foi desativado ou removido pelo administrador.');
+              $('btnTrocarUsuario').click();
+            }
+          }
+        }
+      });
+    }
+  }).catch(function(){ renderCadastrados(); renderJogadores(); atualizarTrava(); if(adminAutenticado) renderAdminLista(); });
+}
+
 function renderAdminLista(){
   var el = $('adminListaParticipantes');
   if(!el) return;
@@ -368,7 +674,7 @@ function renderAdminLista(){
   });
 
   if(!filtrados.length){
-    el.innerHTML = '<p class="muted">Nenhum participante encontrado.</p>';
+    el.innerHTML = '<p class="muted">Nenhum participante cadastrado encontrado.</p>';
     return;
   }
 
@@ -378,7 +684,7 @@ function renderAdminLista(){
       '<div>' +
         '<strong>'+esc(p.nome)+'</strong>'+(p.apelido?' ('+esc(p.apelido)+')':'') +
         ' <span class="badge '+(isAtivo?'ativo':'inativo')+'">'+(isAtivo?'Ativo':'Desativado')+'</span>' +
-        '<div class="muted small">Nasc.: '+formataBR(p.nascimento)+' ('+p.idade+' anos) • WhatsApp: '+esc(p.telefone)+'</div>' +
+        '<div class="muted small">📱 '+esc(p.telefone)+' • Nasc.: '+formataBR(p.nascimento)+' ('+p.idade+' anos)</div>' +
       '</div>' +
       '<div class="actions" style="margin-top:0">' +
         '<button type="button" class="'+(isAtivo?'warn':'success')+'" data-admin-toggle="'+p.id+'">'+(isAtivo?'⏸️ Desativar':'▶️ Ativar')+'</button>' +
@@ -421,13 +727,72 @@ function renderAdminLista(){
   });
 }
 
+function carregarSenhaAdminDoBanco(){
+  if(!db) return;
+  db.ref('desafio-capitais/config/adminSenha').once('value').then(function(snap){
+    var val = snap.val();
+    if(val && val.senha){
+      adminSenhaAtual = val.senha;
+      adminSenhaFoiAlterada = true;
+      localStorage.setItem('dc_admin_senha', adminSenhaAtual);
+      localStorage.setItem('dc_admin_senha_alterada', '1');
+      atualizarAvisoSenhaPadrao();
+    }
+  }).catch(function(){});
+}
+
+$('btnSalvarNovaSenha').onclick = function(){
+  var nova = ($('adminNovaSenha').value || '').trim();
+  var conf = ($('adminConfirmaSenha').value || '').trim();
+  if(nova.length < 4){
+    alert('⚠️ A nova senha deve ter pelo menos 4 caracteres.');
+    $('adminNovaSenha').focus();
+    return;
+  }
+  if(nova !== conf){
+    alert('⚠️ A confirmação de senha não confere.');
+    $('adminConfirmaSenha').focus();
+    return;
+  }
+  if(!adminSenhaFoiAlterada && nova === SENHA_PADRAO_INICIAL){
+    alert('⚠️ Escolha uma senha diferente da senha padrão inicial.');
+    $('adminNovaSenha').focus();
+    return;
+  }
+
+  adminSenhaAtual = nova;
+  adminSenhaFoiAlterada = true;
+  localStorage.setItem('dc_admin_senha', nova);
+  localStorage.setItem('dc_admin_senha_alterada', '1');
+  if(db){
+    db.ref('desafio-capitais/config/adminSenha').set({ senha: nova, alteradaEm: new Date().toISOString() }).catch(function(){});
+  }
+
+  $('adminNovaSenha').value = '';
+  $('adminConfirmaSenha').value = '';
+  atualizarAvisoSenhaPadrao();
+
+  var msg = $('msgSenhaAdmin');
+  msg.textContent = '✅ Senha do administrador alterada com sucesso! A senha padrão inicial foi removida.';
+  msg.classList.remove('hidden');
+  setTimeout(function(){ msg.classList.add('hidden'); }, 4000);
+};
+
 $('btnEntrarAdmin').onclick = function(){
   var s = ($('adminSenhaInput').value || '').trim();
-  if(s === SENHA_ADMIN){
+  if(adminSenhaFoiAlterada && s === SENHA_PADRAO_INICIAL){
+    alert('❌ A senha padrão inicial já foi alterada e não é mais válida.');
+    $('adminSenhaInput').value = '';
+    $('adminSenhaInput').focus();
+    return;
+  }
+  if(s === adminSenhaAtual){
     adminAutenticado = true;
     $('adminSenhaInput').value = '';
     $('adminLoginBox').classList.add('hidden');
     $('adminPainelBox').classList.remove('hidden');
+    atualizarAvisoSenhaPadrao();
+    carregarParticipantesDoBanco(true);
     renderAdminLista();
   } else {
     alert('❌ Senha de administrador incorreta.');
@@ -439,9 +804,12 @@ $('btnSairAdmin').onclick = function(){
   adminAutenticado = false;
   $('adminPainelBox').classList.add('hidden');
   $('adminLoginBox').classList.remove('hidden');
+  if(!participanteLogado){
+    $('gateAcesso').classList.remove('hidden');
+  }
 };
 $('btnAtualizarAdmin').onclick = function(){
-  carregarParticipantesDoBanco();
+  carregarParticipantesDoBanco(true);
   renderAdminLista();
 };
 $('adminBusca').addEventListener('input', renderAdminLista);
@@ -464,8 +832,31 @@ $('btnCopiarCodigoSala').onclick=function(){ if(!salaCodigo){alert('Nenhuma sala
 $('btnCopiarLink').onclick=function(){var link=linkSala();if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){alert('Link copiado!')});else prompt('Copie:',link)};
 var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('btnInstalar').style.display='block'});
 $('btnInstalar').onclick=function(){if(deferred)deferred.prompt()};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=16').catch(function(){})}
-carregarParticipantesDoBanco();
-if(abrirSalaPorLink(location.href)){}
-else if(primeiroAcesso()){irPara('cadastros')}else{irPara('competicao')}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=18').catch(function(){})}
+
+// Inicialização
+atualizarAvisoSenhaPadrao();
+carregarSenhaAdminDoBanco();
+carregarParticipantesDoBanco(true);
+abrirSalaPorLink(location.href);
+
+var telSalvo = localStorage.getItem('dc_usuario_tel');
+if(telSalvo){
+  if(db){
+    db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+      var listaBanco = normalizarListaParticipantes(snap.val());
+      if(listaBanco.length){ cadastrados = listaBanco; localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados)); }
+      if(!tentarLoginPorCelular(telSalvo, true)){
+        localStorage.removeItem('dc_usuario_tel');
+        $('gateAcesso').classList.remove('hidden');
+      }
+    }).catch(function(){
+      if(!tentarLoginPorCelular(telSalvo, true)) $('gateAcesso').classList.remove('hidden');
+    });
+  } else {
+    if(!tentarLoginPorCelular(telSalvo, true)) $('gateAcesso').classList.remove('hidden');
+  }
+} else {
+  $('gateAcesso').classList.remove('hidden');
+}
 </script></body></html>
