@@ -215,7 +215,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
   <div style="overflow-x:auto"><table><thead><tr><th>Posição</th><th>Participante</th><th>Acertos</th><th>Erros</th><th>Pontuação</th></tr></thead><tbody id="ranking"></tbody></table></div>
   <div class="actions"><button id="playAgain">Nova competição</button><button class="secondary" id="printResults">Imprimir resultado</button></div>
 </section>
-<div class="footer">Desafio das Capitais • Boa sorte a todos!</div>
+<div class="footer" id="versaoApp">Versão v2 — cadastro simples • Desafio das Capitais • Boa sorte a todos!</div>
 </main>
 </div>
 <script>
@@ -288,7 +288,7 @@ $('btnInstalar').onclick=tentarInstalar;
 const topoBtn=$('btnInstalarTopo'); if(topoBtn) topoBtn.onclick=tentarInstalar;
 if(isIOS && !isStandalone){ const tip=$('iosTip'); if(tip) tip.classList.remove('hidden'); }
 if(isStandalone){ const b=$('btnInstalar'); if(b) b.style.display='none'; if(topoBtn) topoBtn.style.display='none'; }
-if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}); }); }
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>reg.update()).catch(()=>{}); }); }
 
 
 // ============ SALA ONLINE (Firebase Realtime Database) ============
