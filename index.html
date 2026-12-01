@@ -99,7 +99,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 <button class="install" id="btnInstalar" type="button">📲 Instalar app</button>
 <button class="install" id="btnInstalarTablet" type="button" style="background:#fff;color:#172b62">📲 Instalar no celular / tablet</button>
 <div id="boxInstalar" class="hidden" style="background:#ffffff22;border-radius:12px;padding:12px;margin-top:10px;font-size:.82rem;line-height:1.5"><div id="instAndroid"><strong>📱 Android:</strong><br>Chrome → 3 pontinhos ⋮ → Instalar app<br><br></div><div id="instIOS"><strong>🍎 iPad / iPhone (use o Safari):</strong><br>1. Toque em Compartilhar ⬆️ (barra do Safari)<br>2. Role e toque em <b>Adicionar à Tela de Início</b><br>3. Toque em <b>Adicionar</b><br><br></div><button id="btnFecharInstalar" type="button" style="background:#fff;color:#172b62;border:0;border-radius:8px;padding:8px 12px;font-weight:700;width:100%">Entendi</button></div></aside>
-<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 19 • SENHA ÚNICA GLOBAL & BOTÃO INSTALAR SEMPRE VISÍVEL 🔐</p>
+<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 20 • BOTÕES DE INSTALAÇÃO OCULTOS APÓS INSTALAR 📲</p>
 
 <!-- TELA CADASTROS -->
 <section id="tela-cadastros" class="card"><div id="bannerPrimeiro" class="primeiro hidden">👋 <strong>Bem-vindo! Primeiro passo obrigatório:</strong><br>Cadastre o primeiro participante para entrar no app.</div>
@@ -442,16 +442,38 @@ function enviarWhatsSala(){
 }
 
 var ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-var jaInstalado=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+var jaInstalado = window.navigator.standalone === true ||
+  (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+  (window.matchMedia && window.matchMedia('(display-mode: window-controls-overlay)').matches) ||
+  localStorage.getItem('dc_app_instalado') === '1';
 var deferred=null;
 
+function atualizarVisibilidadeInstalacao(){
+  var oculto = !!jaInstalado;
+  if($('btnInstalar')) $('btnInstalar').classList.toggle('hidden', oculto);
+  if($('btnInstalarTablet')) $('btnInstalarTablet').classList.toggle('hidden', oculto);
+  if(oculto && $('boxInstalar')) $('boxInstalar').classList.add('hidden');
+}
+
+function marcarComoInstalado(){
+  jaInstalado = true;
+  localStorage.setItem('dc_app_instalado', '1');
+  atualizarVisibilidadeInstalacao();
+}
+
 function acionarInstalacao(tipo){
-  if(deferred && typeof deferred.prompt === 'function'){
-    deferred.prompt();
+  if(jaInstalado){
+    atualizarVisibilidadeInstalacao();
     return;
   }
-  if(jaInstalado){
-    alert('ℹ️ O aplicativo já está instalado neste dispositivo. Para reinstalar ou remover, use o botão "Desinstalar" na barra superior da janela ou o menu do navegador.');
+  if(deferred && typeof deferred.prompt === 'function'){
+    deferred.prompt();
+    deferred.userChoice.then(function(choice){
+      if(choice && choice.outcome === 'accepted'){
+        marcarComoInstalado();
+      }
+      deferred = null;
+    }).catch(function(){ deferred = null; });
     return;
   }
   $('boxInstalar').classList.toggle('hidden');
@@ -463,6 +485,16 @@ if(ehIOS){
 } else {
   $('instIOS').style.display='none';
 }
+atualizarVisibilidadeInstalacao();
+if(window.matchMedia){
+  ['(display-mode: standalone)', '(display-mode: window-controls-overlay)'].forEach(function(mq){
+    try{
+      var mql = window.matchMedia(mq);
+      if(mql.addEventListener) mql.addEventListener('change', function(ev){ if(ev.matches) marcarComoInstalado(); });
+    }catch(e){}
+  });
+}
+window.addEventListener('appinstalled', function(){ marcarComoInstalado(); });
 $('btnInstalar').onclick=function(){ acionarInstalacao('app'); };
 $('btnInstalarTablet').onclick=function(){ acionarInstalacao('tablet'); };
 $('btnFecharInstalar').onclick=function(){ $('boxInstalar').classList.add('hidden'); };
@@ -899,7 +931,7 @@ $('btnColarCodigo').onclick=colarCodigo;
 $('btnCopiarCodigoSala').onclick=function(){ if(!salaCodigo){alert('Nenhuma sala ativa.');return;} copiarTexto(salaCodigo); };
 $('btnCopiarLink').onclick=function(){var link=linkSala();if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){alert('Link copiado!')});else prompt('Copie:',link)};
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=19').catch(function(){})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=20').catch(function(){})}
 
 // Inicialização
 atualizarAvisoSenhaPadrao();
