@@ -106,7 +106,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;bor
 <button class="install" id="btnInstalar" type="button">📲 Instalar app</button>
 <button class="install" id="btnInstalarTablet" type="button" style="background:#fff;color:#172b62">📲 Instalar no celular / tablet</button>
 <div id="boxInstalar" class="hidden" style="background:#ffffff22;border-radius:12px;padding:12px;margin-top:10px;font-size:.82rem;line-height:1.5"><div id="instAndroid"><strong>📱 Android:</strong><br>Chrome → 3 pontinhos ⋮ → Instalar app<br><br></div><div id="instIOS"><strong>🍎 iPad / iPhone (use o Safari):</strong><br>1. Toque em Compartilhar ⬆️ (barra do Safari)<br>2. Role e toque em <b>Adicionar à Tela de Início</b><br>3. Toque em <b>Adicionar</b><br><br></div><button id="btnFecharInstalar" type="button" style="background:#fff;color:#172b62;border:0;border-radius:8px;padding:8px 12px;font-weight:700;width:100%">Entendi</button></div></aside>
-<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 21 • MAPA DO CONTINENTE E LOCALIZAÇÃO DA CAPITAL 🌍</p>
+<main class="main"><p style="text-align:center;color:#6b7694;font-size:.75rem;background:#fff;padding:8px;border-radius:10px">VERSÃO 22 • MAPA DO CONTINENTE E LOGIN CORRIGIDO 🌍</p>
 
 <!-- TELA CADASTROS -->
 <section id="tela-cadastros" class="card"><div id="bannerPrimeiro" class="primeiro hidden">👋 <strong>Bem-vindo! Primeiro passo obrigatório:</strong><br>Cadastre o primeiro participante para entrar no app.</div>
@@ -216,7 +216,6 @@ function atualizarAvisoSenhaPadrao(){
 var deviceId = localStorage.getItem('dc_device_id');
 if(!deviceId){ deviceId = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8); localStorage.setItem('dc_device_id', deviceId); }
 
-// [País, Capital, Continente, Latitude, Longitude, Região/Setor]
 var CAPITAIS=[
   ["Brasil","Brasília","América do Sul",-15.79,-47.88,"Centro-Oeste"],
   ["Argentina","Buenos Aires","América do Sul",-34.60,-58.38,"Sul / Rio da Prata"],
@@ -273,4 +272,1063 @@ var CAPITAIS=[
   ["Malta","Valeta","Europa",35.90,14.51,"Sul / Mediterrâneo"],
   ["Islândia","Reykjavik","Europa",64.15,-21.94,"Extremo Noroeste / Atlântico Norte"],
   ["Noruega","Oslo","Europa",59.91,10.75,"Norte / Escandinávia"],
-  ["Suécia","Estocolmo","Europa",59.33,1
+  ["Suécia","Estocolmo","Europa",59.33,18.07,"Norte / Escandinávia"],
+  ["Finlândia","Helsinque","Europa",60.17,24.94,"Norte / Báltico"],
+  ["Dinamarca","Copenhague","Europa",55.68,12.57,"Norte / Jutlândia"],
+  ["Estônia","Tallinn","Europa",59.44,24.75,"Nordeste / Báltico"],
+  ["Letônia","Riga","Europa",56.95,24.11,"Nordeste / Báltico"],
+  ["Lituânia","Vilnius","Europa",54.69,25.28,"Nordeste / Báltico"],
+  ["Polônia","Varsóvia","Europa",52.23,21.01,"Europa Central"],
+  ["Tchéquia","Praga","Europa",50.08,14.44,"Europa Central"],
+  ["Eslováquia","Bratislava","Europa",48.15,17.11,"Europa Central"],
+  ["Hungria","Budapeste","Europa",47.50,19.04,"Europa Central"],
+  ["Romênia","Bucareste","Europa",44.43,26.10,"Sudeste / Bálcãs"],
+  ["Bulgária","Sófia","Europa",42.70,23.32,"Sudeste / Bálcãs"],
+  ["Grécia","Atenas","Europa",37.98,23.73,"Sul / Mediterrâneo"],
+  ["Croácia","Zagreb","Europa",45.81,15.98,"Sudeste / Bálcãs"],
+  ["Eslovênia","Liubliana","Europa",46.05,14.51,"Centro-Sul"],
+  ["Bósnia e Herzegovina","Sarajevo","Europa",43.86,18.41,"Sudeste / Bálcãs"],
+  ["Sérvia","Belgrado","Europa",44.79,20.45,"Sudeste / Bálcãs"],
+  ["Montenegro","Podgorica","Europa",42.43,19.26,"Sudeste / Bálcãs"],
+  ["Macedônia do Norte","Escópia","Europa",42.00,21.43,"Sudeste / Bálcãs"],
+  ["Albânia","Tirana","Europa",41.33,19.82,"Sudeste / Adriático"],
+  ["Moldávia","Chisinau","Europa",47.01,28.86,"Europa Oriental"],
+  ["Ucrânia","Kiev","Europa",50.45,30.52,"Europa Oriental"],
+  ["Bielorrússia","Minsk","Europa",53.90,27.57,"Europa Oriental"],
+  ["Rússia","Moscou","Europa",55.76,37.62,"Europa Oriental"],
+  ["Turquia","Ancara","Ásia",39.93,32.86,"Anatólia / Oriente Médio"],
+  ["Chipre","Nicósia","Ásia",35.19,33.38,"Mediterrâneo Oriental"],
+  ["Japão","Tóquio","Ásia",35.68,139.69,"Extremo Oriente / Pacífico"],
+  ["China","Pequim","Ásia",39.90,116.41,"Leste Asiático"],
+  ["Índia","Nova Délhi","Ásia",28.61,77.21,"Norte / Sul da Ásia"],
+  ["Coreia do Sul","Seul","Ásia",37.57,126.98,"Leste Asiático"],
+  ["Coreia do Norte","Pyongyang","Ásia",39.04,125.76,"Leste Asiático"],
+  ["Mongólia","Ulan Bator","Ásia",47.92,106.91,"Ásia Central / Norte"],
+  ["Paquistão","Islamabad","Ásia",33.68,73.05,"Sul da Ásia"],
+  ["Bangladesh","Daca","Ásia",23.81,90.41,"Sul da Ásia"],
+  ["Sri Lanka","Sri Jayawardenapura Kotte","Ásia",6.91,79.86,"Sul da Ásia / Índico"],
+  ["Nepal","Katmandu","Ásia",27.72,85.32,"Sul da Ásia / Himalaia"],
+  ["Butão","Timphu","Ásia",27.47,89.64,"Sul da Ásia / Himalaia"],
+  ["Maldivas","Malé","Ásia",4.18,73.51,"Sul da Ásia / Oceano Índico"],
+  ["Afeganistão","Cabul","Ásia",34.56,69.21,"Ásia Central / Sul"],
+  ["Irã","Teerã","Ásia",35.69,51.39,"Oriente Médio / Ásia Ocidental"],
+  ["Iraque","Bagdá","Ásia",33.32,44.37,"Oriente Médio"],
+  ["Síria","Damasco","Ásia",33.51,36.28,"Oriente Médio"],
+  ["Líbano","Beirute","Ásia",33.89,35.50,"Oriente Médio / Mediterrâneo"],
+  ["Israel","Jerusalém","Ásia",31.77,35.21,"Oriente Médio"],
+  ["Jordânia","Amã","Ásia",31.95,35.93,"Oriente Médio"],
+  ["Arábia Saudita","Riade","Ásia",24.71,46.68,"Península Arábica"],
+  ["Iêmen","Sanaa","Ásia",15.37,44.19,"Sudoeste / Península Arábica"],
+  ["Omã","Mascate","Ásia",23.59,58.38,"Sudeste / Península Arábica"],
+  ["Emirados Árabes Unidos","Abu Dhabi","Ásia",24.45,54.38,"Golfo Pérsico"],
+  ["Catar","Doha","Ásia",25.29,51.53,"Golfo Pérsico"],
+  ["Bahrein","Manama","Ásia",26.22,50.59,"Golfo Pérsico"],
+  ["Kuwait","Cidade do Kuwait","Ásia",29.38,47.99,"Golfo Pérsico"],
+  ["Geórgia","Tbilisi","Ásia",41.72,44.83,"Cáucaso"],
+  ["Armênia","Erevã","Ásia",40.18,44.50,"Cáucaso"],
+  ["Azerbaijão","Baku","Ásia",40.41,49.87,"Cáucaso / Mar Cáspio"],
+  ["Cazaquistão","Astana","Ásia",51.17,71.45,"Ásia Central"],
+  ["Uzbequistão","Tashkent","Ásia",41.30,69.24,"Ásia Central"],
+  ["Turcomenistão","Ashgabat","Ásia",37.96,58.38,"Ásia Central"],
+  ["Quirguistão","Bishkek","Ásia",42.87,74.57,"Ásia Central"],
+  ["Tajiquistão","Duchambé","Ásia",38.56,68.77,"Ásia Central"],
+  ["Mianmar","Naypyidaw","Ásia",19.76,96.08,"Sudeste Asiático"],
+  ["Tailândia","Bangkok","Ásia",13.76,100.50,"Sudeste Asiático"],
+  ["Laos","Vientiane","Ásia",17.98,102.63,"Sudeste Asiático"],
+  ["Camboja","Phnom Penh","Ásia",11.56,104.92,"Sudeste Asiático"],
+  ["Vietnã","Hanói","Ásia",21.03,105.83,"Sudeste Asiático"],
+  ["Malásia","Kuala Lumpur","Ásia",3.14,101.69,"Sudeste Asiático"],
+  ["Singapura","Singapura","Ásia",1.35,103.82,"Sudeste Asiático"],
+  ["Indonésia","Jacarta","Ásia",-6.21,106.85,"Sudeste Asiático / Insular"],
+  ["Brunei","Bandar Seri Begawan","Ásia",4.90,114.94,"Sudeste Asiático / Bornéu"],
+  ["Filipinas","Manila","Ásia",14.60,120.98,"Sudeste Asiático / Pacífico"],
+  ["Timor-Leste","Díli","Ásia",-8.56,125.56,"Sudeste Asiático"],
+  ["Egito","Cairo","África",30.04,31.24,"Nordeste / Vale do Nilo"],
+  ["África do Sul","Pretória","África",-25.75,28.19,"Sul da África"],
+  ["Argélia","Argel","África",36.75,3.04,"Norte da África / Mediterrâneo"],
+  ["Líbia","Trípoli","África",32.89,13.19,"Norte da África / Mediterrâneo"],
+  ["Tunísia","Túnis","África",36.81,10.18,"Norte da África / Mediterrâneo"],
+  ["Marrocos","Rabat","África",34.02,-6.84,"Noroeste da África"],
+  ["Sudão","Cartum","África",15.50,32.56,"Nordeste da África"],
+  ["Sudão do Sul","Juba","África",4.85,31.58,"África Oriental / Centro-Norte"],
+  ["Etiópia","Adis Abeba","África",9.03,38.75,"Chifre da África"],
+  ["Eritreia","Asmara","África",15.33,38.93,"Chifre da África / Mar Vermelho"],
+  ["Djibuti","Djibuti","África",11.59,43.15,"Chifre da África"],
+  ["Somália","Mogadíscio","África",2.05,45.32,"Chifre da África / Índico"],
+  ["Quênia","Nairóbi","África",-1.29,36.82,"África Oriental"],
+  ["Uganda","Kampala","África",0.35,32.58,"África Oriental / Grandes Lagos"],
+  ["Tanzânia","Dodoma","África",-6.16,35.75,"África Oriental"],
+  ["Ruanda","Kigali","África",-1.94,30.06,"Grandes Lagos"],
+  ["Burundi","Gitega","África",-3.43,29.93,"Grandes Lagos"],
+  ["RD Congo","Kinshasa","África",-4.44,15.27,"África Central"],
+  ["Congo","Brazzaville","África",-4.26,15.28,"África Central"],
+  ["Gabão","Libreville","África",0.42,9.47,"África Central / Atlântico"],
+  ["Guiné Equatorial","Malabo","África",3.75,8.77,"Golfo da Guiné"],
+  ["Camarões","Iaundé","África",3.87,11.52,"África Central"],
+  ["Chade","N'Djamena","África",12.13,15.06,"África Central / Sahel"],
+  ["República Centro-Africana","Bangui","África",4.39,18.56,"África Central"],
+  ["Nigéria","Abuja","África",9.06,7.49,"África Ocidental"],
+  ["Níger","Niamei","África",13.51,2.11,"África Ocidental / Sahel"],
+  ["Mali","Bamaco","África",12.64,-8.00,"África Ocidental / Sahel"],
+  ["Burkina Faso","Uagadugu","África",12.37,-1.52,"África Ocidental / Sahel"],
+  ["Mauritânia","Nouakchott","África",18.09,-15.98,"Noroeste / Atlântico"],
+  ["Senegal","Dacar","África",14.72,-17.47,"Extremo Oeste / Atlântico"],
+  ["Gâmbia","Banjul","África",13.45,-16.58,"África Ocidental / Atlântico"],
+  ["Guiné-Bissau","Bissau","África",11.86,-15.60,"África Ocidental / Atlântico"],
+  ["Guiné","Conacri","África",9.64,-13.58,"África Ocidental / Atlântico"],
+  ["Serra Leoa","Freetown","África",8.48,-13.23,"África Ocidental / Atlântico"],
+  ["Libéria","Monróvia","África",6.30,-10.80,"África Ocidental / Atlântico"],
+  ["Costa do Marfim","Yamoussoukro","África",6.83,-5.29,"África Ocidental"],
+  ["Gana","Acra","África",5.60,-0.19,"África Ocidental / Golfo da Guiné"],
+  ["Togo","Lomé","África",6.13,1.22,"África Ocidental / Golfo da Guiné"],
+  ["Benim","Porto Novo","África",6.50,2.60,"África Ocidental / Golfo da Guiné"],
+  ["Angola","Luanda","África",-8.84,13.23,"África Austral / Atlântico"],
+  ["Zâmbia","Lusaka","África",-15.39,28.32,"África Austral"],
+  ["Zimbábue","Harare","África",-17.83,31.05,"África Austral"],
+  ["Malaui","Lilongue","África",-13.96,33.77,"África Austral"],
+  ["Moçambique","Maputo","África",-25.97,32.57,"Sudeste / Canal de Moçambique"],
+  ["Namíbia","Windhoek","África",-22.56,17.08,"Sudoeste da África"],
+  ["Botsuana","Gaborone","África",-24.63,25.91,"Sul da África"],
+  ["Essuatíni","Mbabane","África",-26.31,31.14,"Sul da África"],
+  ["Lesoto","Maseru","África",-29.31,27.48,"Sul da África / Enclave"],
+  ["Madagascar","Antananarivo","África",-18.88,47.51,"Ilha no Oceano Índico"],
+  ["Maurício","Port Louis","África",-20.16,57.50,"Oceano Índico"],
+  ["Seicheles","Victoria","África",-4.62,55.45,"Oceano Índico"],
+  ["Comores","Moroni","África",-11.70,43.26,"Canal de Moçambique"],
+  ["Cabo Verde","Praia","África",14.93,-23.51,"Atlântico / Macaronésia"],
+  ["São Tomé e Príncipe","São Tomé","África",0.34,6.73,"Golfo da Guiné"],
+  ["Austrália","Camberra","Oceania",-35.28,149.13,"Sudeste da Austrália"],
+  ["Nova Zelândia","Wellington","Oceania",-41.29,174.78,"Ilha Norte / Pacífico"],
+  ["Papua-Nova Guiné","Port Moresby","Oceania",-9.44,147.18,"Melanésia"],
+  ["Fiji","Suva","Oceania",-18.14,178.44,"Melanésia / Pacífico"],
+  ["Ilhas Salomão","Honiara","Oceania",-9.43,159.95,"Melanésia / Pacífico"],
+  ["Vanuatu","Port Vila","Oceania",-17.73,168.32,"Melanésia / Pacífico"],
+  ["Samoa","Apia","Oceania",-13.83,-171.76,"Polinésia / Pacífico"],
+  ["Tonga","Nukuʻalofa","Oceania",-21.21,-175.20,"Polinésia / Pacífico"],
+  ["Kiribati","Tarawa do Sul","Oceania",1.33,173.02,"Micronésia / Pacífico Central"],
+  ["Micronésia","Palikir","Oceania",6.92,158.16,"Micronésia / Pacífico"],
+  ["Ilhas Marshall","Majuro","Oceania",7.09,171.38,"Micronésia / Pacífico"],
+  ["Palau","Ngerulmud","Oceania",7.50,134.62,"Micronésia / Pacífico"],
+  ["Nauru","Yaren","Oceania",-0.55,166.92,"Micronésia / Pacífico"],
+  ["Tuvalu","Funafuti","Oceania",-8.52,179.20,"Polinésia / Pacífico"]
+];
+
+var CONTINENTE_GEO = {
+  "América do Sul": {
+    path: "M 135 28 L 195 45 L 245 80 L 235 125 L 195 162 L 165 168 L 145 125 L 118 72 Z",
+    latMin: -56, latMax: 13, lonMin: -82, lonMax: -34,
+    label: "América do Sul"
+  },
+  "América do Norte": {
+    path: "M 55 24 L 185 18 L 248 45 L 210 92 L 165 112 L 185 145 L 155 160 L 118 118 L 72 86 Z",
+    latMin: 7, latMax: 72, lonMin: -168, lonMax: -52,
+    label: "América do Norte"
+  },
+  "Europa": {
+    path: "M 78 122 L 115 95 L 155 58 L 198 32 L 245 48 L 252 105 L 215 148 L 155 156 L 95 148 Z",
+    latMin: 35, latMax: 71, lonMin: -25, lonMax: 45,
+    label: "Europa"
+  },
+  "Ásia": {
+    path: "M 52 72 L 118 32 L 215 24 L 285 48 L 298 102 L 258 148 L 205 158 L 155 135 L 105 115 L 58 105 Z",
+    latMin: -11, latMax: 65, lonMin: 25, lonMax: 150,
+    label: "Ásia"
+  },
+  "África": {
+    path: "M 92 35 L 165 26 L 228 42 L 248 88 L 218 135 L 178 164 L 155 155 L 122 108 L 86 78 Z",
+    latMin: -36, latMax: 38, lonMin: -25, lonMax: 58,
+    label: "África"
+  },
+  "Oceania": {
+    path: "M 58 68 L 115 55 L 175 72 L 195 108 L 165 134 L 92 132 L 64 105 Z M 228 112 L 262 118 L 255 148 L 224 142 Z",
+    latMin: -47, latMax: 15, lonMin: 110, lonMax: 180,
+    label: "Oceania"
+  }
+};
+
+function formatCoord(lat, lon){
+  var nLat = Number(lat) || 0;
+  var nLon = Number(lon) || 0;
+  var ns = nLat >= 0 ? 'N' : 'S';
+  var ew = nLon >= 0 ? 'L' : 'O';
+  return Math.abs(nLat).toFixed(1) + '° ' + ns + ', ' + Math.abs(nLon).toFixed(1) + '° ' + ew;
+}
+
+function renderMapaContinente(item, revelarCapital){
+  try {
+    if (!item) return '';
+    var cont = item[2] || 'América do Sul';
+    var lat = Number(item[3]) || 0;
+    var lon = Number(item[4]) || 0;
+    var setor = item[5] || '';
+    var geo = CONTINENTE_GEO[cont] || CONTINENTE_GEO['América do Sul'];
+
+    var xRatio = (lon - geo.lonMin) / (geo.lonMax - geo.lonMin);
+    var yRatio = 1 - ((lat - geo.latMin) / (geo.latMax - geo.latMin));
+    xRatio = Math.max(0.14, Math.min(0.86, xRatio));
+    yRatio = Math.max(0.16, Math.min(0.84, yRatio));
+
+    var px = (30 + xRatio * 260).toFixed(1);
+    var py = (15 + yRatio * 150).toFixed(1);
+    var tituloPin = revelarCapital ? (esc(item[1]) + ' (' + esc(item[0]) + ')') : 'Localização da capital';
+
+    return '<div class="geo-card">' +
+      '<div class="geo-header">' +
+        '<span class="geo-tag">🗺️ ' + esc(cont) + '</span>' +
+        '<span class="geo-coords">📍 ' + formatCoord(lat, lon) + (setor ? ' • ' + esc(setor) : '') + '</span>' +
+      '</div>' +
+      '<div class="geo-map-wrap">' +
+        '<svg viewBox="0 0 320 180" role="img" aria-label="Mapa de ' + esc(cont) + '">' +
+          '<defs><pattern id="gridGeo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#9ec0f5" stroke-width="0.6" stroke-dasharray="2,2"/></pattern></defs>' +
+          '<rect width="320" height="180" fill="url(#gridGeo)"/>' +
+          '<line x1="0" y1="90" x2="320" y2="90" stroke="#7aa3e5" stroke-width="0.9" stroke-dasharray="4,4"/>' +
+          '<line x1="160" y1="0" x2="160" y2="180" stroke="#7aa3e5" stroke-width="0.9" stroke-dasharray="4,4"/>' +
+          '<path d="' + geo.path + '" fill="#cfe1fc" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>' +
+          '<circle cx="' + px + '" cy="' + py + '" r="11" fill="#ef4444" fill-opacity="0.22"/>' +
+          '<circle cx="' + px + '" cy="' + py + '" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>' +
+          '<text x="12" y="168" font-size="10" font-weight="700" fill="#1e3a8a">' + esc(geo.label) + '</text>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="geo-footer">' +
+        '<span>📌 Marcador: <strong>' + tituloPin + '</strong></span>' +
+        '<span>Continente: <strong>' + esc(cont) + '</strong></span>' +
+      '</div>' +
+    '</div>';
+  } catch (e) {
+    return '<div class="geo-card"><div class="geo-header"><span class="geo-tag">🗺️ ' + esc(item && item[2] ? item[2] : 'Continente') + '</span></div></div>';
+  }
+}
+
+function filtrarCapitais(ids){ if(!ids||!ids.length) return CAPITAIS.slice(); return CAPITAIS.filter(function(c){return ids.indexOf(c[2])>-1;}); }
+function continentesSelecionados(prefix){ var els=document.querySelectorAll('[data-cont-'+prefix+']:checked'); var v=[]; els.forEach(function(e){v.push(e.value)}); return v; }
+var perguntaInicio=0;
+var cadastrados=[]; try{cadastrados=JSON.parse(localStorage.getItem('dc_cadastrados')||'[]')}catch(e){cadastrados=[]}
+cadastrados.forEach(function(p){ if(typeof p.ativo === 'undefined') p.ativo = true; });
+
+var editandoId=null,jogadores=[],perguntas=[],indiceJogador=0,indicePergunta=0,resultados=[];
+function salvarLS(){
+  localStorage.setItem('dc_cadastrados',JSON.stringify(cadastrados));
+  try{ if(typeof db!=='undefined' && db){ db.ref('desafio-capitais/participantes').set(cadastrados); } }catch(e){}
+  if(adminAutenticado) renderAdminLista();
+}
+function parseBR(v){var m=(v||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return'';var d=+m[1],mo=+m[2],a=+m[3];if(d<1||d>31||mo<1||mo>12||a<1900||a>2100)return'';var dt=new Date(a,mo-1,d);if(dt.getDate()!==d||dt.getMonth()!==mo-1)return'';return a+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function formataBR(iso){if(!iso)return'';if(iso.indexOf('/')>-1)return iso;var m=iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:iso}
+function calcIdade(iso){var p=iso.split('-');var n=new Date(+p[0],+p[1]-1,+p[2]);var h=new Date();var id=h.getFullYear()-n.getFullYear();var md=h.getMonth()-n.getMonth();if(md<0||(md===0&&h.getDate()<n.getDate()))id--;return id}
+function fecharMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show')}
+function participantesAtivos(){return cadastrados.filter(function(p){return p.ativo !== false})}
+function primeiroAcesso(){return participantesAtivos().length===0}
+function atualizarTrava(){var precisa=primeiroAcesso();$('bannerPrimeiro').classList.toggle('hidden',!precisa);$('blocoLista').classList.toggle('hidden',cadastrados.length===0);$('menuCompeticao').disabled=precisa;$('menuResultado').disabled=precisa;$('menuCount').textContent=participantesAtivos().length}
+
+function irPara(tela){
+  fecharMenu();
+  if(!participanteLogado && !adminAutenticado && tela !== 'admin'){
+    $('gateAcesso').classList.remove('hidden');
+    return;
+  }
+  if(tela!=='cadastros'&&tela!=='online'&&tela!=='admin'&&primeiroAcesso()){
+    tela='cadastros';
+    alert('Antes de continuar, cadastre ao menos um participante ativo.');
+  }
+  ['cadastros','competicao','resultado','online','admin'].forEach(function(t){$('tela-'+t).classList.toggle('hidden',t!==tela)});
+  document.querySelectorAll('.menu-btn').forEach(function(b){b.classList.remove('active')});
+  var mapa={cadastros:'menuCadastros',competicao:'menuCompeticao',resultado:'menuResultado',online:'menuOnline',admin:'menuAdmin'};
+  if(mapa[tela]&&$(mapa[tela]))$(mapa[tela]).classList.add('active');
+  if(tela==='online'){
+    if(participanteLogado && !$('salaNome').value.trim()){
+      $('salaNome').value = participanteLogado.apelido || participanteLogado.nome;
+    }
+    setTimeout(function(){if(db)testarFirebase();else statusFirebase('❌ Firebase não inicializou.',false)},500);
+  }
+  if(tela==='admin'){
+    carregarSenhaAdminDoBanco(function(){
+      atualizarAvisoSenhaPadrao();
+    });
+    if(adminAutenticado){
+      $('adminLoginBox').classList.add('hidden');
+      $('adminPainelBox').classList.remove('hidden');
+      carregarParticipantesDoBanco(true);
+      renderAdminLista();
+    } else {
+      $('adminLoginBox').classList.remove('hidden');
+      $('adminPainelBox').classList.add('hidden');
+    }
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function limparForm(){editandoId=null;$('cadNome').value='';$('cadApelido').value='';$('cadNasc').value='';$('cadIdade').value='';$('cadTel').value='';$('btnCancelarEdicao').style.display='none'}
+function renderCadastrados(){var el=$('listaParticipantes');if(!cadastrados.length){el.innerHTML='<p class="muted">Nenhum participante.</p>';return}
+el.innerHTML=cadastrados.map(function(p){
+  var desativado = p.ativo === false;
+  return '<div style="display:flex;justify-content:space-between;gap:10px;padding:12px;border:1px solid #e5e8f2;border-radius:12px;margin-top:8px;'+(desativado?'opacity:.65;background:#fafafa;':'')+'"><div><strong>'+esc(p.nome)+'</strong>'+(p.apelido?' ('+esc(p.apelido)+')':'')+' <span class="badge '+(desativado?'inativo':'ativo')+'">'+(desativado?'Desativado':'Ativo')+'</span><div class="muted small">'+formataBR(p.nascimento)+' • '+p.idade+' anos • '+esc(p.telefone)+'</div></div><div style="display:flex;gap:6px"><button class="secondary" data-editar="'+p.id+'" type="button">✏️</button><button class="danger" data-excluir="'+p.id+'" type="button">🗑️</button></div></div>'
+}).join('');
+el.querySelectorAll('[data-editar]').forEach(function(b){b.onclick=function(){var p=cadastrados.find(function(x){return x.id===b.getAttribute('data-editar')});if(!p)return;editandoId=p.id;$('cadNome').value=p.nome;$('cadApelido').value=p.apelido||'';$('cadNasc').value=formataBR(p.nascimento);$('cadIdade').value=p.idade;$('cadTel').value=p.telefone;$('btnCancelarEdicao').style.display='inline-block'}});
+el.querySelectorAll('[data-excluir]').forEach(function(b){b.onclick=function(){if(!confirm('Excluir participante?'))return;var idEx=b.getAttribute('data-excluir');cadastrados=cadastrados.filter(function(x){return x.id!==idEx});jogadores=jogadores.filter(function(x){return x!==idEx});salvarLS();renderCadastrados();renderJogadores();atualizarTrava()}})}
+
+function renderJogadores(){var el=$('listaJogadores');var ativos=participantesAtivos();if(!ativos.length){el.innerHTML='<p class="muted">Cadastre ou ative participantes primeiro.</p>';return}
+jogadores = jogadores.filter(function(id){ return ativos.some(function(a){ return a.id === id; }); });
+el.innerHTML=ativos.map(function(p){var on=jogadores.indexOf(p.id)>-1;return '<label style="display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px;border:1px solid #e5e8f2;border-radius:10px;margin-top:8px;cursor:pointer"><input type="checkbox" style="width:22px;height:22px;min-width:22px;padding:0;margin:0;flex:0 0 22px;accent-color:#172b62" data-jogador="'+p.id+'" '+(on?'checked':'')+'> <strong>'+esc(p.apelido||p.nome)+'</strong></label>'}).join('');
+el.querySelectorAll('[data-jogador]').forEach(function(c){c.onchange=function(){var id=c.getAttribute('data-jogador');if(c.checked&&jogadores.indexOf(id)<0)jogadores.push(id);if(!c.checked)jogadores=jogadores.filter(function(x){return x!==id})}})}
+function embaralhar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function montarPerguntas(){
+  var qtd=parseInt(($('rodadasOffline')&&$('rodadasOffline').value)||10,10);
+  var base=filtrarCapitais(continentesSelecionados('offline'));
+  return embaralhar(base).slice(0,Math.min(qtd,base.length)).map(function(c){
+    var err=embaralhar(CAPITAIS.filter(function(x){return x[1]!==c[1]}).map(function(x){return x[1]})).slice(0,3);
+    return{pais:c[0],certa:c[1],continente:c[2],lat:c[3],lon:c[4],setor:c[5],opcoes:embaralhar([c[1]].concat(err))}
+  });
+}
+function mostrarPergunta(){
+  var p=perguntas[indicePergunta];
+  var j=cadastrados.find(function(x){return x.id===jogadores[indiceJogador]});
+  $('turno').textContent='Vez de '+(j?(j.apelido||j.nome):'');
+  $('perguntaNum').textContent='Pergunta '+(indicePergunta+1)+' de '+perguntas.length;
+  $('barra').style.width=(indicePergunta/perguntas.length*100)+'%';
+  perguntaInicio=Date.now();
+  $('perguntaTexto').textContent='Qual é a capital de '+p.pais+'?';
+  $('geoOfflineBox').innerHTML=renderMapaContinente([p.pais,p.certa,p.continente,p.lat,p.lon,p.setor], false);
+  var fb=$('feedbackJogo');fb.className='hidden';fb.textContent='';$('opcoes').innerHTML='';
+  p.opcoes.forEach(function(opt){
+    var b=document.createElement('button');
+    b.className='option';
+    b.textContent=opt;
+    b.onclick=function(){responder(b,opt===p.certa)};
+    $('opcoes').appendChild(b);
+  });
+}
+function responder(botao,certa){
+  var p=perguntas[indicePergunta];
+  Array.prototype.forEach.call($('opcoes').children,function(b){b.disabled=true;if(b.textContent===p.certa)b.classList.add('correct')});
+  if(!certa)botao.classList.add('wrong');
+  $('geoOfflineBox').innerHTML=renderMapaContinente([p.pais,p.certa,p.continente,p.lat,p.lon,p.setor], true);
+  var r=resultados.find(function(x){return x.id===jogadores[indiceJogador]});
+  if(certa)r.certos++;else r.erros++;
+  r.tempo+=(Date.now()-perguntaInicio);
+  var fb=$('feedbackJogo');
+  fb.textContent=(certa?'✓ Correta! ':'✗ Correta: '+p.certa+' ')+'• Localização: '+p.certa+' ('+formatCoord(p.lat,p.lon)+')';
+  fb.className=certa?'feedback good':'feedback bad';
+  fb.classList.remove('hidden');
+  setTimeout(function(){
+    indicePergunta++;
+    if(indicePergunta>=perguntas.length){
+      indicePergunta=0;indiceJogador++;
+      if(indiceJogador>=jogadores.length){mostrarResultado()}
+      else{$('jogo').classList.add('hidden');$('entreJogadores').classList.remove('hidden');var prox=cadastrados.find(function(x){return x.id===jogadores[indiceJogador]});$('proximoNome').textContent='Agora é a vez de '+(prox?(prox.apelido||prox.nome):'')}
+    }else mostrarPergunta();
+  },2200);
+}
+function mostrarResultado(){$('jogo').classList.add('hidden');$('entreJogadores').classList.add('hidden');$('setupJogo').classList.remove('hidden');var ord=resultados.slice().sort(function(a,b){return b.certos-a.certos||a.erros-b.erros||a.tempo-b.tempo});$('vencedor').innerHTML=ord.length?'<h3>🏆 Vencedor: '+esc(ord[0].nome)+' — '+ord[0].certos+' acertos</h3>':'<p class="muted">Sem resultado.</p>';$('ranking').innerHTML=ord.map(function(r,i){return '<tr><td>'+(i+1)+'º</td><td>'+esc(r.nome)+'</td><td>'+r.certos+'</td><td>'+r.erros+'</td></tr>'}).join('');irPara('resultado')}
+
+// FIREBASE
+var FIREBASE_CONFIG={apiKey:"AIzaSyAkSbO52KHvoGB6a1likoBT2oRT_m9fnpk",authDomain:"desafio-capitais.firebaseapp.com",databaseURL:"https://desafio-capitais-default-rtdb.firebaseio.com",projectId:"desafio-capitais",storageBucket:"desafio-capitais.firebasestorage.app",messagingSenderId:"731500482930",appId:"1:731500482930:web:63c3de58ef73d0244d0deb"};
+var db=null,salaCodigo='',meuIdOnline='',souAnfitriao=false,salaDados=null,tempoTimer=null,tempoRestante=30;
+try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database()}catch(e){db=null}
+function statusFirebase(msg,ok){var el=$('statusFirebase');if(!el)return;el.textContent=msg;el.style.background=ok?'#e6f7ec':'#fde8e8';el.style.borderColor=ok?'#2e9e5b':'#c23b48'}
+function testarFirebase(){if(!db){statusFirebase('❌ Firebase não inicializou. Confira os 2 scripts no topo do arquivo.',false);return}statusFirebase('🔄 Testando... escrevendo no banco...',false);var ref=db.ref('desafio-capitais/teste-conexao');ref.set({quando:new Date().toISOString(),ok:true}).then(function(){return ref.once('value')}).then(function(s){if(s.exists())statusFirebase('✅ CONECTADO AO FIREBASE! Banco funcionando. Pode criar a sala.',true);else statusFirebase('❌ Escreveu mas não leu. Veja as Regras do banco.',false)}).catch(function(e){statusFirebase('❌ ERRO: '+(e&&e.message?e.message:e)+'. Causa mais comum: Regras bloqueando. Deixe read/write = true.',false)})}
+function nomeOnline(){
+  var v=$('salaNome').value.trim();
+  if(v) return v;
+  if(participanteLogado) return participanteLogado.apelido || participanteLogado.nome;
+  var ativos=participantesAtivos();
+  if(ativos.length) return ativos[0].apelido||ativos[0].nome;
+  return 'Jogador';
+}
+function gerarCodigo(){var L='ABCDEFGHJKMNPQRSTUVWXYZ',c='CAP';for(var i=0;i<3;i++)c+=L[Math.floor(Math.random()*L.length)];return c}
+
+function usuarioEstaDesativado(nome){
+  if(participanteLogado && participanteLogado.ativo === false) return true;
+  var n = normNome(nome);
+  if(!n) return false;
+  var enc = cadastrados.find(function(p){
+    return normNome(p.nome) === n || (p.apelido && normNome(p.apelido) === n);
+  });
+  return enc && enc.ativo === false;
+}
+
+function entrarSala(codigo,criar){
+  if(!db){alert('Firebase não conectado. Toque em Testar conexão.');return}
+  var nome=nomeOnline();
+  if(!nome || normNome(nome)==='jogador'){
+    var nDigitado = $('salaNome').value.trim();
+    if(!nDigitado){ alert('Por favor, informe seu nome antes de entrar ou criar a sala.'); $('salaNome').focus(); return; }
+    nome = nDigitado;
+  }
+
+  if(usuarioEstaDesativado(nome)){
+    alert('🚫 Seu cadastro está desativado pelo administrador. Entre em contato para reativação.');
+    return;
+  }
+
+  salaCodigo=codigo.toUpperCase().trim();
+  if(!salaCodigo){alert('Informe o código.');return}
+
+  if(!criar && salaDados && salaCodigo === ($('salaCodigoExibir').textContent||'') && meuIdOnline && salaDados.players && salaDados.players[meuIdOnline]){
+    alert('⚠️ Você já está conectado nesta sala!');
+    return;
+  }
+
+  meuIdOnline='j'+Date.now().toString(36)+Math.floor(Math.random()*1000);
+  souAnfitriao=criar;
+  var ref=db.ref('desafio-capitais/salas/'+salaCodigo);
+  var telUsuario = participanteLogado ? normTel(participanteLogado.telefone) : '';
+
+  var entrar=function(){
+    ref.child('players/'+meuIdOnline).set({
+      nome:nome,
+      nomeNorm:normNome(nome),
+      telefoneNorm:telUsuario,
+      deviceId:deviceId,
+      correct:0,
+      wrong:0,
+      answered:false,
+      totalTempo:0,
+      lastTempo:0
+    });
+    if(criar){
+      ref.child('status').set('lobby');
+      ref.child('hostId').set(meuIdOnline);
+    }
+    $('salaInfo').classList.remove('hidden');
+    $('salaCodigoExibir').textContent=salaCodigo;
+    $('salaPapel').textContent=souAnfitriao?'Anfitrião':'Participante';
+    $('btnSairSala').style.display='inline-block';
+    $('btnIniciarOnline').style.display=souAnfitriao?'inline-block':'none';
+    $('salaNome').value=nome;
+    escutarSala();
+  };
+
+  if(criar){
+    var qtdO=parseInt(($('rodadasOnline')&&$('rodadasOnline').value)||10,10);
+    var baseO=filtrarCapitais(continentesSelecionados('online'));
+    var qs=embaralhar(baseO).slice(0,Math.min(qtdO,baseO.length)).map(function(c){
+      var e=embaralhar(CAPITAIS.filter(function(x){return x[1]!==c[1]}).map(function(x){return x[1]})).slice(0,3);
+      return{country:c[0],capital:c[1],continent:c[2],lat:c[3],lon:c[4],sector:c[5],options:embaralhar([c[1]].concat(e))}
+    });
+    ref.set({status:'lobby',hostId:meuIdOnline,currentIndex:0,questions:qs}).then(entrar).catch(function(e){alert('Erro ao criar sala: '+(e&&e.message?e.message:e))});
+  } else {
+    ref.once('value').then(function(s){
+      if(!s.exists()){alert('Sala não encontrada.');return}
+      var dadosSala = s.val() || {};
+      var playersObj = dadosSala.players || {};
+      var listaPlayers = Object.keys(playersObj).map(function(k){ return playersObj[k]; });
+      var nomeBuscado = normNome(nome);
+
+      var jaExiste = listaPlayers.some(function(p){
+        var pNorm = p.nomeNorm || normNome(p.nome);
+        var mesmoTel = telUsuario && p.telefoneNorm && p.telefoneNorm === telUsuario;
+        return mesmoTel || pNorm === nomeBuscado || (p.deviceId && p.deviceId === deviceId);
+      });
+
+      if(jaExiste){
+        alert('🚫 Este usuário (ou celular/dispositivo) já está dentro desta sala! Não é permitido entrar duas vezes na mesma sala.');
+        return;
+      }
+
+      entrar();
+    }).catch(function(e){alert('Erro ao entrar: '+(e&&e.message?e.message:e))});
+  }
+}
+
+function escutarSala(){db.ref('desafio-capitais/salas/'+salaCodigo).on('value',function(snap){salaDados=snap.val();if(!salaDados)return;var lista=Object.keys(salaDados.players||{}).map(function(id){var p=salaDados.players[id];p.id=id;return p}).sort(function(a,b){return b.correct-a.correct||a.wrong-b.wrong});
+$('salaTotal').textContent=lista.length;$('salaJogadores').innerHTML=lista.map(function(p){return '<div class="jogador '+(p.id===meuIdOnline?'me':'')+'"><span>'+esc(p.nome)+(p.id===meuIdOnline?' (você)':'')+'</span><strong>'+p.correct+' ✅ • '+p.wrong+' ❌</strong></div>'}).join('');
+$('salaStatus').textContent=salaDados.status==='lobby'?'Aguardando':salaDados.status==='playing'?'Jogando':'Fim';$('onlineResp').textContent=lista.filter(function(p){return p.answered}).length;$('onlineTotal').textContent=lista.length;
+if(salaDados.status==='playing'){mostrarPerguntaOnline();agendarAvancoOnline(lista)}
+if(salaDados.status==='finished'){clearInterval(tempoTimer);$('onlineJogo').classList.add('hidden');$('onlineResultado').classList.remove('hidden');$('salaInfo').classList.remove('hidden');$('onlineRanking').innerHTML=lista.map(function(r,i){return '<tr><td>'+(i+1)+'º</td><td>'+esc(r.nome)+'</td><td>'+r.correct+'</td><td>'+r.wrong+'</td></tr>'}).join('')}
+});}
+var avancoTimer=null,avancoIndice=-1;
+function agendarAvancoOnline(lista){if(!souAnfitriao||!lista.length||avancoIndice===salaDados.currentIndex)return;if(!lista.every(function(p){return p.answered}))return;avancoIndice=salaDados.currentIndex;var idx=salaDados.currentIndex;clearTimeout(avancoTimer);avancoTimer=setTimeout(function(){avancarOnline(idx)},2000)}
+function avancarOnline(idx){if(!souAnfitriao||!db||!salaDados||salaDados.status!=='playing'||salaDados.currentIndex!==idx)return;var u={};var prox=idx+1;if(prox>=salaDados.questions.length){u.status='finished'}else{u.currentIndex=prox;u.questionStartAt=Date.now();Object.keys(salaDados.players||{}).forEach(function(id){u['players/'+id+'/answered']=false})}db.ref('desafio-capitais/salas/'+salaCodigo).update(u)}
+function obterGeoDaQuestaoOnline(q){
+  if(q && typeof q.lat === 'number' && typeof q.lon === 'number'){
+    return [q.country, q.capital, q.continent || 'América do Sul', q.lat, q.lon, q.sector || ''];
+  }
+  var achada = CAPITAIS.find(function(c){ return c[0] === (q && q.country) || c[1] === (q && q.capital); });
+  return achada || [q.country, q.capital, 'América do Sul', 0, 0, ''];
+}
+function mostrarPerguntaOnline(){
+  var q=salaDados.questions[salaDados.currentIndex];
+  if(!q)return;
+  $('salaInfo').classList.add('hidden');$('onlineResultado').classList.add('hidden');$('onlineJogo').classList.remove('hidden');
+  $('onlineTurno').textContent='Sala '+salaCodigo+' • '+nomeOnline();
+  $('onlinePergunta').textContent='Pergunta '+(salaDados.currentIndex+1)+' de '+salaDados.questions.length;
+  $('onlineBarra').style.width=(salaDados.currentIndex/salaDados.questions.length*100)+'%';
+  $('onlinePerguntaTexto').textContent='Qual é a capital de '+q.country+'?';
+  var eu=salaDados.players&&salaDados.players[meuIdOnline];
+  var geoItem=obterGeoDaQuestaoOnline(q);
+  $('geoOnlineBox').innerHTML=renderMapaContinente(geoItem, !!(eu&&eu.answered));
+  var fb=$('onlineFeedback');fb.className='hidden';fb.textContent='';$('onlineOpcoes').innerHTML='';
+  q.options.forEach(function(opt){
+    var b=document.createElement('button');
+    b.className='option';
+    b.textContent=opt;
+    b.disabled=!!(eu&&eu.answered);
+    if(eu&&eu.answered&&opt===q.capital)b.classList.add('correct');
+    b.onclick=function(){responderOnline(opt,b)};
+    $('onlineOpcoes').appendChild(b);
+  });
+  clearInterval(tempoTimer);var idxQ=salaDados.currentIndex;tempoRestante=Math.max(0,30-Math.floor((Date.now()-(salaDados.questionStartAt||Date.now()))/1000));$('onlineTempo').textContent=tempoRestante+'s';tempoTimer=setInterval(function(){tempoRestante--;if(tempoRestante<=0){clearInterval(tempoTimer);$('onlineTempo').textContent='Tempo esgotado';if(souAnfitriao)setTimeout(function(){avancarOnline(idxQ)},2000)}else $('onlineTempo').textContent=tempoRestante+'s'},1000)
+}
+function responderOnline(escolha,botao){
+  var eu=salaDados.players&&salaDados.players[meuIdOnline];
+  if(!eu||eu.answered)return;
+  var q=salaDados.questions[salaDados.currentIndex];
+  var certa=escolha===q.capital;
+  Array.prototype.forEach.call($('onlineOpcoes').children,function(b){b.disabled=true;if(b.textContent===q.capital)b.classList.add('correct')});
+  if(!certa)botao.classList.add('wrong');
+  var geoItem=obterGeoDaQuestaoOnline(q);
+  $('geoOnlineBox').innerHTML=renderMapaContinente(geoItem, true);
+  var fb=$('onlineFeedback');
+  fb.textContent=(certa?'✓ Correta! ':'✗ Correta: '+q.capital+' ')+'• Localização: '+q.capital+' ('+formatCoord(geoItem[3],geoItem[4])+')';
+  fb.className=certa?'feedback good':'feedback bad';
+  fb.classList.remove('hidden');
+  var tempoResp=Math.max(0, Date.now()-(salaDados.questionStartAt||Date.now()));
+  db.ref('desafio-capitais/salas/'+salaCodigo+'/players/'+meuIdOnline).update({correct:eu.correct+(certa?1:0),wrong:eu.wrong+(certa?0:1),answered:true,totalTempo:(eu.totalTempo||0)+tempoResp,lastTempo:tempoResp});
+}
+$('btnSincronizar').onclick=function(){ if(!db){ alert('Sem conexão com o banco.'); return; } if(!cadastrados.length){ alert('Nenhum cadastro neste celular para enviar.'); return; } db.ref('desafio-capitais/participantes').set(cadastrados).then(function(){ alert('✅ '+cadastrados.length+' cadastro(s) salvos no banco! Agora pode atualizar / trocar de celular sem perder.'); }); };
+
+function linkSala(){ return location.href.split('#')[0].split('?')[0]+'?sala='+salaCodigo; }
+function codigoDaUrl(u){ try{ var url=new URL(u,location.href); var c=url.searchParams.get('sala'); if(!c&&url.hash.indexOf('#sala=')===0)c=url.hash.slice(6); return c?c.toUpperCase().replace(/[^A-Z0-9]/g,''):''; }catch(e){ return ''; } }
+function abrirSalaPorLink(u){
+  var c=codigoDaUrl(u);
+  if(!c)return false;
+  $('salaCodigo').value=c;
+  pendenciaLinkSala = c;
+  try{ history.replaceState(null,'',location.href.split('#')[0].split('?')[0]); }catch(e){}
+  if(participanteLogado){
+    irPara('online');
+    mostrarBannerApp();
+  } else {
+    $('gateAcesso').classList.remove('hidden');
+  }
+  return true;
+}
+function mostrarBannerApp(){ var b=$('bannerApp'); if(!b||jaInstalado)return; var cod=$('salaCodigo').value; if(ehIOS){ b.innerHTML='🎮 <strong>Sala '+esc(cod)+'</strong><br><span class="small">O iPhone/iPad não permite que um link abra o app direto. Faça assim:<br>1. Toque em <b>Copiar código</b><br>2. Abra o app <b>Capitais</b> na tela inicial<br>3. Toque em <b>Colar código</b> e entre na sala</span><div class="actions"><button type="button" id="btnCopiarCod">📋 Copiar código</button></div>'; b.classList.remove('hidden'); $('btnCopiarCod').onclick=function(){ copiarTexto(cod); }; return; } b.innerHTML='🎮 <strong>Sala encontrada!</strong> Digite seu nome e toque em <b>Entrar na sala</b>.<br><span class="small muted">Já instalou o app? '+(ehIOS?'No iPhone/iPad os links abrem no Safari: abra o app pela tela inicial e digite o código acima.':'No Chrome toque em ⋮ → <b>Abrir no app</b>. Se abriu dentro do WhatsApp, toque em ⋮ → <b>Abrir no Chrome</b>.')+'</span>'; b.classList.remove('hidden'); }
+if('launchQueue' in window){ launchQueue.setConsumer(function(p){ if(p&&p.targetURL)abrirSalaPorLink(p.targetURL); }); }
+window.addEventListener('hashchange',function(){ abrirSalaPorLink(location.href); });
+function copiarTexto(t){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){alert('Código '+t+' copiado! Agora abra o app Capitais e toque em "Colar código".')}).catch(function(){prompt('Copie o código:',t)}); } else prompt('Copie o código:',t); }
+function colarCodigo(){ var ok=function(t){ var c=codigoDaUrl(t)||((String(t).toUpperCase().match(/CAP[A-Z0-9]{3}/)||[''])[0]); if(c){ $('salaCodigo').value=c; } else alert('Nenhum código de sala encontrado na área de transferência.'); }; if(navigator.clipboard&&navigator.clipboard.readText){ navigator.clipboard.readText().then(ok).catch(function(){ var t=prompt('Cole o código da sala:'); if(t)ok(t); }); } else { var t=prompt('Cole o código da sala:'); if(t)ok(t); } }
+
+function enviarWhatsSala(){
+  if(!salaCodigo){ alert('Crie ou entre em uma sala primeiro.'); return; }
+  var link=linkSala();
+  var msg='🌍 *Desafio das Capitais*\nEntre na minha sala online!\n\n📌 *Código para colar no app:*\n*'+salaCodigo+'*\n\n📲 *Como entrar:*\n1️⃣ Copie o código *'+salaCodigo+'* (ou esta mensagem), abra o app e toque em *Colar código*\n2️⃣ Ou acesse direto pelo link:\n'+link;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg), '_blank');
+}
+
+var ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var jaInstalado = window.navigator.standalone === true ||
+  (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+  (window.matchMedia && window.matchMedia('(display-mode: window-controls-overlay)').matches) ||
+  localStorage.getItem('dc_app_instalado') === '1';
+var deferred=null;
+
+function atualizarVisibilidadeInstalacao(){
+  var oculto = !!jaInstalado;
+  if($('btnInstalar')) $('btnInstalar').classList.toggle('hidden', oculto);
+  if($('btnInstalarTablet')) $('btnInstalarTablet').classList.toggle('hidden', oculto);
+  if(oculto && $('boxInstalar')) $('boxInstalar').classList.add('hidden');
+}
+
+function marcarComoInstalado(){
+  jaInstalado = true;
+  localStorage.setItem('dc_app_instalado', '1');
+  atualizarVisibilidadeInstalacao();
+}
+
+function acionarInstalacao(tipo){
+  if(jaInstalado){
+    atualizarVisibilidadeInstalacao();
+    return;
+  }
+  if(deferred && typeof deferred.prompt === 'function'){
+    deferred.prompt();
+    deferred.userChoice.then(function(choice){
+      if(choice && choice.outcome === 'accepted'){
+        marcarComoInstalado();
+      }
+      deferred = null;
+    }).catch(function(){ deferred = null; });
+    return;
+  }
+  $('boxInstalar').classList.toggle('hidden');
+}
+
+if(ehIOS){
+  $('instAndroid').style.display='none';
+  $('btnInstalarTablet').textContent='📲 Instalar no iPhone / iPad';
+} else {
+  $('instIOS').style.display='none';
+}
+atualizarVisibilidadeInstalacao();
+if(window.matchMedia){
+  ['(display-mode: standalone)', '(display-mode: window-controls-overlay)'].forEach(function(mq){
+    try{
+      var mql = window.matchMedia(mq);
+      if(mql.addEventListener) mql.addEventListener('change', function(ev){ if(ev.matches) marcarComoInstalado(); });
+    }catch(e){}
+  });
+}
+window.addEventListener('appinstalled', function(){ marcarComoInstalado(); });
+$('btnInstalar').onclick=function(){ acionarInstalacao('app'); };
+$('btnInstalarTablet').onclick=function(){ acionarInstalacao('tablet'); };
+$('btnFecharInstalar').onclick=function(){ $('boxInstalar').classList.add('hidden'); };
+$('btnMenu').onclick=function(){$('sidebar').classList.add('open');$('overlay').classList.add('show')};
+$('overlay').onclick=fecharMenu;
+document.querySelectorAll('[data-tela]').forEach(function(b){b.onclick=function(){irPara(b.getAttribute('data-tela'))}});
+$('atalhoNovo').onclick=function(){irPara('cadastros');setTimeout(function(){$('cadNome').focus()},100)};
+$('cadNasc').addEventListener('input',function(e){var apagando=!!(e.inputType&&e.inputType.indexOf('delete')===0);var d=e.target.value.replace(/\D/g,'').slice(0,8);var v=d;if(d.length>4)v=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);else if(d.length>2)v=d.slice(0,2)+'/'+d.slice(2)+(d.length===4&&!apagando?'/':'');else if(d.length===2&&!apagando)v=d+'/';e.target.value=v;var iso=parseBR(v);if(iso)$('cadIdade').value=calcIdade(iso)});
+$('cadTel').addEventListener('input',function(e){e.target.value=mascaraTel(e.target.value)});
+
+// CONTROLE DE ACESSO PELO NÚMERO DO CELULAR
+$('gateTel').addEventListener('input',function(e){e.target.value=mascaraTel(e.target.value)});
+$('gCadTel').addEventListener('input',function(e){e.target.value=mascaraTel(e.target.value)});
+$('gCadNasc').addEventListener('input',function(e){var apagando=!!(e.inputType&&e.inputType.indexOf('delete')===0);var d=e.target.value.replace(/\D/g,'').slice(0,8);var v=d;if(d.length>4)v=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);else if(d.length>2)v=d.slice(0,2)+'/'+d.slice(2)+(d.length===4&&!apagando?'/':'');else if(d.length===2&&!apagando)v=d+'/';e.target.value=v});
+
+function concluirLoginParticipante(part){
+  participanteLogado = part;
+  localStorage.setItem('dc_usuario_tel', normTel(part.telefone));
+  $('gateAcesso').classList.add('hidden');
+  $('gateErro').classList.add('hidden');
+  $('sidebarUserBox').classList.remove('hidden');
+  $('sidebarUserNome').textContent = part.apelido || part.nome;
+  $('sidebarUserTel').textContent = '📱 ' + part.telefone;
+  $('salaNome').value = part.apelido || part.nome;
+
+  if(pendenciaLinkSala){
+    $('salaCodigo').value = pendenciaLinkSala;
+    pendenciaLinkSala = '';
+    irPara('online');
+    mostrarBannerApp();
+  } else {
+    irPara('competicao');
+  }
+}
+
+function tentarLoginPorCelular(telRaw, silencioso){
+  var telLimpo = normTel(telRaw);
+  var erroEl = $('gateErro');
+  if(telLimpo.length < 10){
+    if(!silencioso && erroEl){
+      erroEl.textContent = '⚠️ Informe um número de celular válido com DDD (ex: (47) 99999-9999).';
+      erroEl.classList.remove('hidden');
+    }
+    return false;
+  }
+
+  var enc = cadastrados.find(function(p){ return normTel(p.telefone) === telLimpo; });
+  if(!enc){
+    if(!silencioso && erroEl){
+      erroEl.textContent = '❌ Celular não encontrado. Verifique o número digitado ou clique em "Cadastrar meu celular".';
+      erroEl.classList.remove('hidden');
+    }
+    return false;
+  }
+
+  if(enc.ativo === false){
+    if(!silencioso && erroEl){
+      erroEl.textContent = '🚫 Este participante está desativado pelo administrador. Acesso bloqueado.';
+      erroEl.classList.remove('hidden');
+    }
+    return false;
+  }
+
+  concluirLoginParticipante(enc);
+  return true;
+}
+
+$('btnGateEntrar').onclick = function(){
+  var val = $('gateTel') ? $('gateTel').value : '';
+  if(db){
+    db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+      var doBanco = snap.val();
+      if(doBanco){
+        cadastrados = normalizarListaParticipantes(doBanco);
+        localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+        renderCadastrados(); renderJogadores(); atualizarTrava();
+      }
+      tentarLoginPorCelular(val, false);
+    }).catch(function(){
+      tentarLoginPorCelular(val, false);
+    });
+  } else {
+    tentarLoginPorCelular(val, false);
+  }
+};
+$('gateTel').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('btnGateEntrar').click(); });
+
+$('btnGateMostrarCadastro').onclick = function(){
+  $('gateErro').classList.add('hidden');
+  $('gateLoginForm').classList.add('hidden');
+  $('gateCadastroForm').classList.remove('hidden');
+  if($('gateTel').value) $('gCadTel').value = $('gateTel').value;
+};
+$('btnGateVoltarLogin').onclick = function(){
+  $('gateCadastroForm').classList.add('hidden');
+  $('gateLoginForm').classList.remove('hidden');
+};
+$('btnGateAdmin').onclick = function(){
+  $('gateAcesso').classList.add('hidden');
+  irPara('admin');
+};
+
+$('btnGateSalvarCad').onclick = function(){
+  var nome = $('gCadNome').value.trim();
+  if(!nome){ alert('Informe seu nome completo.'); $('gCadNome').focus(); return; }
+  var iso = parseBR($('gCadNasc').value.trim());
+  if(!iso){ alert('Digite a data de nascimento no formato DD/MM/AAAA.'); $('gCadNasc').focus(); return; }
+  var tel = $('gCadTel').value.trim();
+  var telLimpo = normTel(tel);
+  if(telLimpo.length < 10){ alert('Informe um número de celular válido com DDD.'); $('gCadTel').focus(); return; }
+  var idade = calcIdade(iso);
+  if(idade < 0 || idade > 120){ alert('Confira a data de nascimento.'); return; }
+
+  var jaTemTel = cadastrados.find(function(p){ return normTel(p.telefone) === telLimpo; });
+  if(jaTemTel){
+    alert('Este número de celular já está cadastrado! Faça login diretamente com ele.');
+    $('gateTel').value = tel;
+    $('btnGateVoltarLogin').click();
+    return;
+  }
+
+  var novo = {
+    id: 'p' + Date.now(),
+    nome: nome,
+    apelido: $('gCadApelido').value.trim(),
+    nascimento: iso,
+    idade: String(idade),
+    telefone: tel,
+    ativo: true
+  };
+  cadastrados.push(novo);
+  salvarLS();
+  renderCadastrados(); renderJogadores(); atualizarTrava();
+  $('gateCadastroForm').classList.add('hidden');
+  $('gateLoginForm').classList.remove('hidden');
+  concluirLoginParticipante(novo);
+};
+
+$('btnTrocarUsuario').onclick = function(){
+  participanteLogado = null;
+  localStorage.removeItem('dc_usuario_tel');
+  $('sidebarUserBox').classList.add('hidden');
+  $('gateTel').value = '';
+  $('gateErro').classList.add('hidden');
+  $('gateCadastroForm').classList.add('hidden');
+  $('gateLoginForm').classList.remove('hidden');
+  $('gateAcesso').classList.remove('hidden');
+  fecharMenu();
+};
+
+$('btnSalvar').onclick=function(){var nome=$('cadNome').value.trim();if(!nome){alert('Informe o nome.');$('cadNome').focus();return}var iso=parseBR($('cadNasc').value.trim());if(!iso){alert('Digite DD/MM/AAAA. Ex: 15/03/1990');$('cadNasc').focus();return}var tel=$('cadTel').value.trim();if(normTel(tel).length<10){alert('Informe o WhatsApp com DDD.');return}var idade=calcIdade(iso);if(idade<0||idade>120){alert('Confira a data.');return}var existente=editandoId?cadastrados.find(function(x){return x.id===editandoId}):null;var dados={id:editandoId||('p'+Date.now()),nome:nome,apelido:$('cadApelido').value.trim(),nascimento:iso,idade:String(idade),telefone:tel,ativo:existente?(existente.ativo!==false):true};if(editandoId)cadastrados=cadastrados.map(function(p){return p.id===editandoId?dados:p});else cadastrados.push(dados);salvarLS();carregarParticipantesDoBanco(true);limparForm();var m=$('msgCadastro');m.textContent='✅ Salvo com sucesso!';m.classList.remove('hidden');setTimeout(function(){m.classList.add('hidden')},3000)};
+
+function normalizarListaParticipantes(raw){
+  if(!raw) return [];
+  var arr = Array.isArray(raw) ? raw : Object.keys(raw).map(function(k){
+    var item = raw[k];
+    if(item && typeof item === 'object' && !item.id) item.id = k;
+    return item;
+  });
+  return arr.filter(Boolean).map(function(p){
+    if(typeof p.ativo === 'undefined') p.ativo = true;
+    return p;
+  });
+}
+
+var listenerParticipantesAtivo = false;
+function carregarParticipantesDoBanco(forcarLeitura){
+  if(typeof db==='undefined' || !db){ renderCadastrados(); renderJogadores(); atualizarTrava(); if(adminAutenticado) renderAdminLista(); return; }
+  try{ var locais=JSON.parse(localStorage.getItem('dc_cadastrados')||'[]'); if(locais && locais.length){ db.ref('desafio-capitais/participantes').once('value').then(function(s){ if(!s.exists() || !s.val() || (Array.isArray(s.val()) && !s.val().length)){ db.ref('desafio-capitais/participantes').set(locais); } }).catch(function(){}); } }catch(e){}
+  db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+    var listaBanco = normalizarListaParticipantes(snap.val());
+    if(listaBanco.length){
+      cadastrados = listaBanco;
+      localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+    }
+    renderCadastrados(); renderJogadores(); atualizarTrava();
+    if(adminAutenticado) renderAdminLista();
+
+    if(participanteLogado){
+      var atualizado = cadastrados.find(function(x){ return x.id === participanteLogado.id || normTel(x.telefone) === normTel(participanteLogado.telefone); });
+      if(!atualizado || atualizado.ativo === false){
+        alert('🚫 Seu cadastro foi desativado ou removido pelo administrador.');
+        $('btnTrocarUsuario').click();
+      } else {
+        participanteLogado = atualizado;
+      }
+    }
+
+    if(!listenerParticipantesAtivo){
+      listenerParticipantesAtivo = true;
+      db.ref('desafio-capitais/participantes').on('value', function(s2){
+        var lista = normalizarListaParticipantes(s2.val());
+        if(JSON.stringify(lista)!==JSON.stringify(cadastrados)){
+          cadastrados=lista;
+          localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados));
+          renderCadastrados(); renderJogadores(); atualizarTrava();
+          if(adminAutenticado) renderAdminLista();
+          if(participanteLogado){
+            var at = cadastrados.find(function(x){ return x.id === participanteLogado.id || normTel(x.telefone) === normTel(participanteLogado.telefone); });
+            if(!at || at.ativo === false){
+              alert('🚫 Seu cadastro foi desativado ou removido pelo administrador.');
+              $('btnTrocarUsuario').click();
+            }
+          }
+        }
+      });
+    }
+  }).catch(function(){ renderCadastrados(); renderJogadores(); atualizarTrava(); if(adminAutenticado) renderAdminLista(); });
+}
+
+function renderAdminLista(){
+  var el = $('adminListaParticipantes');
+  if(!el) return;
+  var termo = normNome($('adminBusca') ? $('adminBusca').value : '');
+  var total = cadastrados.length;
+  var ativos = cadastrados.filter(function(p){ return p.ativo !== false; }).length;
+  var inativos = total - ativos;
+
+  $('adminTotalCount').textContent = total;
+  $('adminAtivosCount').textContent = ativos;
+  $('adminInativosCount').textContent = inativos;
+
+  var filtrados = cadastrados.filter(function(p){
+    if(!termo) return true;
+    return normNome(p.nome).indexOf(termo) > -1 ||
+           normNome(p.apelido).indexOf(termo) > -1 ||
+           String(p.telefone||'').indexOf(termo) > -1;
+  });
+
+  if(!filtrados.length){
+    el.innerHTML = '<p class="muted">Nenhum participante cadastrado encontrado.</p>';
+    return;
+  }
+
+  el.innerHTML = filtrados.map(function(p){
+    var isAtivo = p.ativo !== false;
+    return '<div class="admin-row '+(isAtivo?'':'desativado')+'">' +
+      '<div>' +
+        '<strong>'+esc(p.nome)+'</strong>'+(p.apelido?' ('+esc(p.apelido)+')':'') +
+        ' <span class="badge '+(isAtivo?'ativo':'inativo')+'">'+(isAtivo?'Ativo':'Desativado')+'</span>' +
+        '<div class="muted small">📱 '+esc(p.telefone)+' • Nasc.: '+formataBR(p.nascimento)+' ('+p.idade+' anos)</div>' +
+      '</div>' +
+      '<div class="actions" style="margin-top:0">' +
+        '<button type="button" class="'+(isAtivo?'warn':'success')+'" data-admin-toggle="'+p.id+'">'+(isAtivo?'⏸️ Desativar':'▶️ Ativar')+'</button>' +
+        '<button type="button" class="danger" data-admin-del="'+p.id+'">🗑️ Excluir</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  el.querySelectorAll('[data-admin-toggle]').forEach(function(btn){
+    btn.onclick = function(){
+      var id = btn.getAttribute('data-admin-toggle');
+      var part = cadastrados.find(function(x){ return x.id === id; });
+      if(!part) return;
+      part.ativo = (part.ativo === false) ? true : false;
+      if(!part.ativo){
+        jogadores = jogadores.filter(function(x){ return x !== id; });
+      }
+      salvarLS();
+      renderCadastrados();
+      renderJogadores();
+      atualizarTrava();
+      renderAdminLista();
+    };
+  });
+
+  el.querySelectorAll('[data-admin-del]').forEach(function(btn){
+    btn.onclick = function(){
+      var id = btn.getAttribute('data-admin-del');
+      var part = cadastrados.find(function(x){ return x.id === id; });
+      if(!part) return;
+      if(!confirm('Tem certeza que deseja EXCLUIR permanentemente "' + part.nome + '"?')) return;
+      cadastrados = cadastrados.filter(function(x){ return x.id !== id; });
+      jogadores = jogadores.filter(function(x){ return x !== id; });
+      salvarLS();
+      renderCadastrados();
+      renderJogadores();
+      atualizarTrava();
+      renderAdminLista();
+    };
+  });
+}
+
+var listenerSenhaAdminAtivo = false;
+function aplicarDadosSenhaAdmin(val){
+  if(val && typeof val === 'object' && val.senha){
+    adminSenhaAtual = String(val.senha);
+    adminSenhaFoiAlterada = true;
+    localStorage.setItem('dc_admin_senha', adminSenhaAtual);
+    localStorage.setItem('dc_admin_senha_alterada', '1');
+  } else if(typeof val === 'string' && val.length > 0){
+    adminSenhaAtual = val;
+    adminSenhaFoiAlterada = (val !== SENHA_PADRAO_INICIAL);
+    localStorage.setItem('dc_admin_senha', adminSenhaAtual);
+    localStorage.setItem('dc_admin_senha_alterada', adminSenhaFoiAlterada ? '1' : '0');
+  }
+  atualizarAvisoSenhaPadrao();
+}
+
+function carregarSenhaAdminDoBanco(cb){
+  if(!db){ if(cb) cb(); return; }
+  db.ref('desafio-capitais/config/adminSenha').once('value').then(function(snap){
+    var val = snap.val();
+    if(val){
+      aplicarDadosSenhaAdmin(val);
+    }
+    if(!listenerSenhaAdminAtivo){
+      listenerSenhaAdminAtivo = true;
+      db.ref('desafio-capitais/config/adminSenha').on('value', function(s2){
+        var v2 = s2.val();
+        if(v2) aplicarDadosSenhaAdmin(v2);
+      });
+    }
+    if(cb) cb();
+  }).catch(function(){ if(cb) cb(); });
+}
+
+$('btnSalvarNovaSenha').onclick = function(){
+  var nova = ($('adminNovaSenha').value || '').trim();
+  var conf = ($('adminConfirmaSenha').value || '').trim();
+  if(nova.length < 4){
+    alert('⚠️ A nova senha deve ter pelo menos 4 caracteres.');
+    $('adminNovaSenha').focus();
+    return;
+  }
+  if(nova !== conf){
+    alert('⚠️ A confirmação de senha não confere.');
+    $('adminConfirmaSenha').focus();
+    return;
+  }
+  if(!adminSenhaFoiAlterada && nova === SENHA_PADRAO_INICIAL){
+    alert('⚠️ Escolha uma senha diferente da senha padrão inicial.');
+    $('adminNovaSenha').focus();
+    return;
+  }
+
+  var salvarLocalEAtualizarUI = function(){
+    adminSenhaAtual = nova;
+    adminSenhaFoiAlterada = true;
+    localStorage.setItem('dc_admin_senha', nova);
+    localStorage.setItem('dc_admin_senha_alterada', '1');
+    $('adminNovaSenha').value = '';
+    $('adminConfirmaSenha').value = '';
+    atualizarAvisoSenhaPadrao();
+    var msg = $('msgSenhaAdmin');
+    msg.textContent = '✅ Senha única global salva! Agora ela é a única senha válida em qualquer máquina.';
+    msg.classList.remove('hidden');
+    setTimeout(function(){ msg.classList.add('hidden'); }, 4500);
+  };
+
+  if(db){
+    db.ref('desafio-capitais/config/adminSenha').set({
+      senha: nova,
+      alteradaEm: new Date().toISOString()
+    }).then(salvarLocalEAtualizarUI).catch(function(err){
+      alert('❌ Erro ao salvar senha no Firebase: ' + (err && err.message ? err.message : err));
+    });
+  } else {
+    salvarLocalEAtualizarUI();
+  }
+};
+
+function validarEEntrarAdmin(s){
+  if(adminSenhaFoiAlterada && s === SENHA_PADRAO_INICIAL){
+    alert('❌ A senha padrão inicial foi substituída pela senha única do administrador e não é mais aceita.');
+    $('adminSenhaInput').value = '';
+    $('adminSenhaInput').focus();
+    return;
+  }
+  if(s === adminSenhaAtual){
+    adminAutenticado = true;
+    $('adminSenhaInput').value = '';
+    $('adminLoginBox').classList.add('hidden');
+    $('adminPainelBox').classList.remove('hidden');
+    atualizarAvisoSenhaPadrao();
+    carregarParticipantesDoBanco(true);
+    renderAdminLista();
+  } else {
+    alert('❌ Senha de administrador incorreta.');
+    $('adminSenhaInput').focus();
+  }
+}
+
+$('btnEntrarAdmin').onclick = function(){
+  var s = ($('adminSenhaInput').value || '').trim();
+  if(!s){
+    alert('⚠️ Digite a senha de administrador.');
+    $('adminSenhaInput').focus();
+    return;
+  }
+  if(db){
+    db.ref('desafio-capitais/config/adminSenha').once('value').then(function(snap){
+      var val = snap.val();
+      if(val) aplicarDadosSenhaAdmin(val);
+      validarEEntrarAdmin(s);
+    }).catch(function(){
+      validarEEntrarAdmin(s);
+    });
+  } else {
+    validarEEntrarAdmin(s);
+  }
+};
+$('adminSenhaInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('btnEntrarAdmin').click(); });
+$('btnSairAdmin').onclick = function(){
+  adminAutenticado = false;
+  $('adminPainelBox').classList.add('hidden');
+  $('adminLoginBox').classList.remove('hidden');
+  if(!participanteLogado){
+    $('gateAcesso').classList.remove('hidden');
+  }
+};
+$('btnAtualizarAdmin').onclick = function(){
+  carregarSenhaAdminDoBanco(function(){ atualizarAvisoSenhaPadrao(); });
+  carregarParticipantesDoBanco(true);
+  renderAdminLista();
+};
+$('adminBusca').addEventListener('input', renderAdminLista);
+
+$('btnCancelarEdicao').onclick=limparForm;$('btnLimpar').onclick=limparForm;
+$('btnExcluirTodos').onclick=function(){if(!confirm('Excluir todos?'))return;cadastrados=[];jogadores=[];salvarLS();renderCadastrados();renderJogadores();atualizarTrava()};
+$('btnAddTodos').onclick=function(){jogadores=participantesAtivos().map(function(p){return p.id});renderJogadores();irPara('competicao')};
+$('btnIniciar').onclick=function(){if(!jogadores.length){alert('Selecione quem vai jogar.');return}resultados=jogadores.map(function(id){var p=cadastrados.find(function(x){return x.id===id});return{id:id,nome:p?(p.apelido||p.nome):'Jogador',certos:0,erros:0,tempo:0}});perguntas=montarPerguntas();indiceJogador=0;indicePergunta=0;$('setupJogo').classList.add('hidden');$('jogo').classList.remove('hidden');mostrarPergunta()};
+$('btnProximo').onclick=function(){$('entreJogadores').classList.add('hidden');$('jogo').classList.remove('hidden');mostrarPergunta()};
+$('btnNovaCompeticao').onclick=function(){$('setupJogo').classList.remove('hidden');$('jogo').classList.add('hidden');irPara('competicao')};
+$('btnExportar').onclick=function(){var csv='Posição,Participante,Acertos,Erros\n'+resultados.slice().sort(function(a,b){return b.certos-a.certos||a.erros-b.erros||a.tempo-b.tempo}).map(function(r,i){return(i+1)+','+r.nome+','+r.certos+','+r.erros}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='resultado.csv';a.click()};
+$('btnTestarFirebase').onclick=testarFirebase;
+$('btnCriarSala').onclick=function(){entrarSala(gerarCodigo(),true)};
+$('btnEntrarSala').onclick=function(){entrarSala($('salaCodigo').value,false)};
+$('btnSairSala').onclick=function(){if(salaCodigo&&db){db.ref('desafio-capitais/salas/'+salaCodigo+'/players/'+meuIdOnline).remove();db.ref('desafio-capitais/salas/'+salaCodigo).off('value')}salaCodigo='';salaDados=null;$('salaInfo').classList.add('hidden');$('onlineJogo').classList.add('hidden');$('onlineResultado').classList.add('hidden');$('btnSairSala').style.display='none'};
+$('btnIniciarOnline').onclick=function(){if(!souAnfitriao)return;avancoIndice=-1;clearTimeout(avancoTimer);var u={status:'playing',currentIndex:0,questionStartAt:Date.now()};Object.keys(salaDados.players||{}).forEach(function(id){u['players/'+id+'/answered']=false;u['players/'+id+'/correct']=0;u['players/'+id+'/wrong']=0});db.ref('desafio-capitais/salas/'+salaCodigo).update(u)};
+$('btnWhatsSala').onclick=enviarWhatsSala;
+$('btnColarCodigo').onclick=colarCodigo;
+$('btnCopiarCodigoSala').onclick=function(){ if(!salaCodigo){alert('Nenhuma sala ativa.');return;} copiarTexto(salaCodigo); };
+$('btnCopiarLink').onclick=function(){var link=linkSala();if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){alert('Link copiado!')});else prompt('Copie:',link)};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=22').catch(function(){})}
+
+// Inicialização
+atualizarAvisoSenhaPadrao();
+carregarSenhaAdminDoBanco(function(){ atualizarAvisoSenhaPadrao(); });
+carregarParticipantesDoBanco(true);
+abrirSalaPorLink(location.href);
+
+var telSalvo = localStorage.getItem('dc_usuario_tel');
+if(telSalvo){
+  if(db){
+    db.ref('desafio-capitais/participantes').once('value').then(function(snap){
+      var listaBanco = normalizarListaParticipantes(snap.val());
+      if(listaBanco.length){ cadastrados = listaBanco; localStorage.setItem('dc_cadastrados', JSON.stringify(cadastrados)); }
+      if(!tentarLoginPorCelular(telSalvo, true)){
+        localStorage.removeItem('dc_usuario_tel');
+        $('gateAcesso').classList.remove('hidden');
+      }
+    }).catch(function(){
+      if(!tentarLoginPorCelular(telSalvo, true)) $('gateAcesso').classList.remove('hidden');
+    });
+  } else {
+    if(!tentarLoginPorCelular(telSalvo, true)) $('gateAcesso').classList.remove('hidden');
+  }
+} else {
+  $('gateAcesso').classList.remove('hidden');
+}
+</script></body></html>
