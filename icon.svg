@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22408f"/>
+      <stop offset="1" stop-color="#0f1d45"/>
+    </linearGradient>
+    <radialGradient id="globe" cx="0.36" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset="0.6" stop-color="#2f5bd3"/>
+      <stop offset="1" stop-color="#1c3a9a"/>
+    </radialGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25e"/>
+      <stop offset="1" stop-color="#f0a91c"/>
+    </linearGradient>
+    <clipPath id="gc"><circle cx="256" cy="282" r="150"/></clipPath>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#050c24" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- globo -->
+  <g filter="url(#sh)">
+    <circle cx="256" cy="282" r="150" fill="url(#globe)"/>
+  </g>
+  <g clip-path="url(#gc)">
+    <!-- continentes estilizados -->
+    <g fill="#7fd6a4" opacity="0.95">
+      <path d="M150 210c18-16 48-20 66-8 14 10 10 26 24 34 12 7 10 24-4 30-16 7-14 26-28 34-14 8-30-4-34-20-4-14-18-18-26-30-8-12-10-28 2-40z"/>
+      <path d="M236 320c14-8 34-4 40 10 6 13-4 24 0 38 4 16-6 34-22 36-14 2-22-12-24-26-2-12-10-20-8-34 1-10 6-19 14-24z"/>
+      <path d="M300 196c16-8 40-6 54 6 12 10 30 8 40 20 8 10 4 26-10 30-14 4-24-6-38-2-14 4-18 20-32 18-14-2-18-18-26-28-8-12-2-36 12-44z"/>
+      <path d="M352 314c12-6 28 0 30 12 2 12-10 20-22 20-12 0-20-8-18-18 1-6 4-11 10-14z"/>
+    </g>
+    <!-- linhas de latitude/longitude -->
+    <g fill="none" stroke="#dfe9ff" stroke-opacity="0.35" stroke-width="5">
+      <ellipse cx="256" cy="282" rx="60" ry="150"/>
+      <ellipse cx="256" cy="282" rx="115" ry="150"/>
+      <line x1="256" y1="132" x2="256" y2="432"/>
+      <line x1="106" y1="282" x2="406" y2="282"/>
+      <path d="M120 218q136 40 272 0M120 346q136-40 272 0"/>
+    </g>
+    <!-- brilho -->
+    <ellipse cx="200" cy="200" rx="90" ry="50" fill="#fff" opacity="0.10" transform="rotate(-30 200 200)"/>
+  </g>
+  <circle cx="256" cy="282" r="150" fill="none" stroke="#f6c343" stroke-width="10"/>
+
+  <!-- sombra do marcador no globo -->
+  <ellipse cx="256" cy="300" rx="34" ry="10" fill="#071233" opacity="0.35"/>
+
+  <!-- marcador de capital -->
+  <g filter="url(#sh)">
+    <path d="M256 300c-6-26-62-74-62-128a62 62 0 0 1 124 0c0 54-56 102-62 128z" fill="url(#pin)" stroke="#fff3cf" stroke-width="4"/>
+    <circle cx="256" cy="172" r="38" fill="#172b62"/>
+    <path d="M256 144l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L256 185.8l-16.4 8.6 3.1-18.2-13.2-12.9 18.3-2.7z" fill="#ffd25e"/>
+  </g>
+</svg>
